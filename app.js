@@ -1,3 +1,14 @@
+// Versione dei file: cambia a ogni pubblicazione, così i browser scaricano sempre immagini, stile e script aggiornati.
+const ASSET_VERSION = (() => { try { return new URL(document.currentScript.src).searchParams.get('v') || ''; } catch (error) { return ''; } })();
+function versionAssetImages(root = document) {
+  if (!ASSET_VERSION) return;
+  root.querySelectorAll?.('img[src^="assets/"]').forEach(img => { const src = img.getAttribute('src'); if (!src.includes('?')) img.setAttribute('src', `${src}?v=${ASSET_VERSION}`); });
+}
+new MutationObserver(records => records.forEach(record => {
+  if (record.type === 'attributes') versionAssetImages(record.target.parentNode || document);
+  record.addedNodes.forEach(node => { if (node.nodeType === 1) { if (node.matches('img')) versionAssetImages(node.parentNode); else versionAssetImages(node); } });
+})).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+
 const mainPageSlugs = ['home', 'soundtracks', 'teatro', 'discografia', 'tv', 'pubblicita', 'libri', 'multimedia', 'studio'];
 
 const pages = {
