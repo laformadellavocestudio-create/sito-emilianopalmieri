@@ -656,7 +656,7 @@ const newsItems = [
   {
     id: 'christmas-spirit-everywhere-2026', start: '2026-11-30', days: 15,
     title: { it: 'Christmas Spirit Everywhere', en: 'Christmas Spirit Everywhere' },
-    text: { it: 'Il duetto natalizio di Garryson Rochelle e Giulia Luzi, scritto e prodotto da Emiliano Palmieri.', en: 'The Christmas duet by Garryson Rochelle and Giulia Luzi, written and produced by Emiliano Palmieri.' },
+    text: { it: 'Il duetto natalizio di Garryson Rochelle e Giulia Luzi. Emiliano Palmieri è coautore del brano e produttore.', en: 'The Christmas duet by Garryson Rochelle and Giulia Luzi. Emiliano Palmieri is co-writer and producer of the song.' },
     action: { it: 'Ascolta su YouTube', en: 'Listen on YouTube' }, href: 'https://youtu.be/FXW86wF_VSw'
   }
 ];
