@@ -382,13 +382,13 @@ function hotSpotsFor(slug) {
 function renderHotspots(slug) {
   hotspots.replaceChildren();
   hotSpotsFor(slug).forEach(({ target, href, action, label, x, y, w, h }) => {
-    const node = template.content.firstElementChild.cloneNode(true);
+    const node = href ? Object.assign(document.createElement('a'), { className: 'hotspot', href, target: '_blank', rel: 'noopener noreferrer' }) : template.content.firstElementChild.cloneNode(true);
     Object.assign(node.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
     node.setAttribute('aria-label', label);
     node.addEventListener('click', () => {
       if (action === 'language') return toggleLanguage();
       if (action === 'madison') { const card = advertisingLinks.querySelector('.madison-card'); if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.classList.add('search-hit'); window.setTimeout(() => card.classList.remove('search-hit'), 2400); } return; }
-      if (href) return window.open(href, '_blank', 'noopener,noreferrer');
+      if (href) return; // link vero: il browser apre direttamente la pagina
       return goTo(target);
     });
     hotspots.append(node);
