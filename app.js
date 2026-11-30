@@ -362,7 +362,6 @@ function hotSpotsFor(slug) {
     { href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view', label: 'Guarda lo spot Ceramol', x: 26.12, y: 32.2, w: 23.64, h: 36.0 },
     { href: 'https://www.atr-aircraft.com/about-us/media-hub/video/', label: 'Apri il contenuto ATR', x: 50.57, y: 32.2, w: 23.64, h: 36.0 }
   ];
-  if (slug === 'libri') return [...menu, { href: 'https://www.amazon.it/dp/B0DDL6G547', label: 'Acquista Twinkie su Amazon Kindle', x: 52.0, y: 63.5, w: 23.5, h: 7.8 }];
   if (slug === 'studio') return [...menu, { href: 'mailto:studio@emilianopalmieri.net?subject=Richiesta%20informazioni', label: language === 'it' ? 'Scrivi allo studio' : 'Write to the studio', x: 4.6, y: 85.8, w: 20.4, h: 7.0 }];
   if (slug === 'multimedia') return [...menu,
     { href: 'https://www.myfaba.it/faba-starter-set-canta-con-zoey/', label: 'Apri Canta con Zoey', x: 2.5, y: 32.6, w: 47.0, h: 55.0 },
@@ -507,7 +506,13 @@ function renderPageOverlays(slug) {
       pubblicita: {
         eyebrow: language === 'it' ? 'SPOT · CAMPAGNE · SONIC IDENTITY' : 'SPOTS · CAMPAIGNS · SONIC IDENTITY',
         title: language === 'it' ? 'Musica e identità sonora per i brand.' : 'Music and sonic identity for brands.',
-        text: language === 'it' ? 'FABA+ e Ceramol: due canzoni per la routine “Bagnetto” e “Cambio pannolino”.' : 'FABA+ and Ceramol: two songs for the “Bath time” and “Nappy change” routine.'
+        text: language === 'it' ? 'FABA+, Ceramol, ATR e Madison Cinemas: canzoni, spot e sound logo per raccontare un brand con la musica.' : 'FABA+, Ceramol, ATR and Madison Cinemas: songs, spots and sound logos that tell a brand’s story through music.',
+        links: [
+          { label: 'FABA+', href: 'https://www.myfaba.it/faba-starter-set-canta-con-zoey/' },
+          { label: 'Ceramol', href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view' },
+          { label: 'ATR', href: 'https://www.atr-aircraft.com/about-us/media-hub/video/' },
+          { label: language === 'it' ? 'Madison · link in arrivo' : 'Madison · link coming soon' }
+        ]
       },
       libri: {
         eyebrow: language === 'it' ? 'TWINKIE · EDIZIONE DIGITALE' : 'TWINKIE · DIGITAL EDITION',
@@ -545,7 +550,8 @@ function renderPageOverlays(slug) {
           summary.rel = 'noreferrer';
         }
       }
-      summary.innerHTML = `<span>${mobileCopy.eyebrow}</span><strong>${mobileCopy.title}</strong><p>${mobileCopy.text}</p>${mobileCopy.action ? `<b>${mobileCopy.action}</b>` : ''}`;
+      const links = mobileCopy.links ? `<div class="mobile-stage-links">${mobileCopy.links.map(link => link.href ? `<a href="${escapeHTML(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)} <i aria-hidden="true">↗</i></a>` : `<span class="mobile-stage-links__soon">${escapeHTML(link.label)}</span>`).join('')}</div>` : '';
+      summary.innerHTML = `<span>${mobileCopy.eyebrow}</span><strong>${mobileCopy.title}</strong><p>${mobileCopy.text}</p>${mobileCopy.action ? `<b>${mobileCopy.action}</b>` : ''}${links}`;
       mobileStageSummarySlot.append(summary);
     }
   }
