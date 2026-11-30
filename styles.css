@@ -1124,11 +1124,10 @@ body.fullscreen-preview .preview-stage img { width: min(100vw, 1778px); }
   .mobile-stage-summary > strong { max-width: 21ch; font-size: clamp(1.65rem, 7vw, 2.3rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.02; }
   .mobile-stage-summary > p { max-width: 36rem; margin: 0; color: #e0d6c8; font-size: 1rem; font-style: italic; line-height: 1.45; }
   .mobile-stage-summary > b { display: inline-flex; width: fit-content; min-height: 2.7rem; align-items: center; margin-top: .15rem; padding: .58rem .9rem; color: #171109; background: var(--gold-soft); font-family: Arial, Helvetica, sans-serif; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
-  .mobile-stage-links { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .35rem; }
-  .mobile-stage-links a, .mobile-stage-links__soon { display: flex; min-height: 3rem; align-items: center; justify-content: center; gap: .35rem; padding: .55rem .7rem; box-sizing: border-box; border: 1px solid rgba(223,169,70,.75); font-family: Arial, Helvetica, sans-serif; font-size: .8rem; font-weight: 800; letter-spacing: .03em; text-align: center; text-decoration: none; }
-  .mobile-stage-links a { color: #171109; background: var(--gold-soft); }
-  .mobile-stage-links a:active { filter: brightness(.9); }
-  .mobile-stage-links__soon { color: #cfc4b5; border-style: dashed; border-color: rgba(223,169,70,.45); font-weight: 600; }
+  .mobile-stage-cards { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: .45rem; }
+  .mobile-stage-cards a, .mobile-stage-cards__static { display: block; overflow: hidden; border-radius: 2px; box-shadow: 0 .6rem 1.2rem rgba(0,0,0,.35); }
+  .mobile-stage-cards img { display: block; width: 100%; height: auto; }
+  .mobile-stage-cards a:active img { filter: brightness(1.12); }
   .mobile-stage-summary--link { background: linear-gradient(110deg, rgba(223,169,70,.12), transparent 70%); }
   .mobile-stage-summary--link:hover, .mobile-stage-summary--link:focus-visible { filter: brightness(1.08); outline: 2px solid var(--gold-soft); outline-offset: -4px; }
   .preview-caption { display: none; }

@@ -507,11 +507,11 @@ function renderPageOverlays(slug) {
         eyebrow: language === 'it' ? 'SPOT · CAMPAGNE · SONIC IDENTITY' : 'SPOTS · CAMPAIGNS · SONIC IDENTITY',
         title: language === 'it' ? 'Musica e identità sonora per i brand.' : 'Music and sonic identity for brands.',
         text: language === 'it' ? 'FABA+, Ceramol, ATR e Madison Cinemas: canzoni, spot e sound logo per raccontare un brand con la musica.' : 'FABA+, Ceramol, ATR and Madison Cinemas: songs, spots and sound logos that tell a brand’s story through music.',
-        links: [
-          { label: 'FABA+', href: 'https://www.myfaba.it/faba-starter-set-canta-con-zoey/' },
-          { label: 'Ceramol', href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view' },
-          { label: 'ATR', href: 'https://www.atr-aircraft.com/about-us/media-hub/video/' },
-          { label: language === 'it' ? 'Madison · link in arrivo' : 'Madison · link coming soon' }
+        cards: [
+          { img: 'assets/brand-card-faba.webp', label: 'FABA+', href: 'https://www.myfaba.it/faba-starter-set-canta-con-zoey/' },
+          { img: 'assets/brand-card-ceramol.webp', label: 'Ceramol', href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view' },
+          { img: 'assets/brand-card-atr.webp', label: 'ATR', href: 'https://www.atr-aircraft.com/about-us/media-hub/video/' },
+          { img: 'assets/brand-card-madison.webp', label: 'Madison Cinemas' }
         ]
       },
       libri: {
@@ -550,7 +550,10 @@ function renderPageOverlays(slug) {
           summary.rel = 'noreferrer';
         }
       }
-      const links = mobileCopy.links ? `<div class="mobile-stage-links">${mobileCopy.links.map(link => link.href ? `<a href="${escapeHTML(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)} <i aria-hidden="true">↗</i></a>` : `<span class="mobile-stage-links__soon">${escapeHTML(link.label)}</span>`).join('')}</div>` : '';
+      const links = mobileCopy.cards ? `<div class="mobile-stage-cards">${mobileCopy.cards.map(card => {
+        const img = `<img src="${escapeHTML(card.img)}" alt="${escapeHTML(card.label)}" width="790" height="678" loading="lazy">`;
+        return card.href ? `<a href="${escapeHTML(card.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(card.label)}">${img}</a>` : `<div class="mobile-stage-cards__static">${img}</div>`;
+      }).join('')}</div>` : '';
       summary.innerHTML = `<span>${mobileCopy.eyebrow}</span><strong>${mobileCopy.title}</strong><p>${mobileCopy.text}</p>${mobileCopy.action ? `<b>${mobileCopy.action}</b>` : ''}${links}`;
       mobileStageSummarySlot.append(summary);
     }
