@@ -17,7 +17,7 @@ const pages = {
   teatro: { it: 'Teatro', en: 'Theatre', image: 'assets/teatro.png', width: 1670, height: 941, alt: 'Pagina Teatro di Emiliano Palmieri', caption: 'Teatro — produzioni, spettacoli e partiture per la scena.' },
   discografia: { it: 'Discografia', en: 'Discography', image: 'assets/discografia.png', width: 1670, height: 942, alt: 'Pagina Discografia di Emiliano Palmieri', caption: 'Discografia — pubblicazioni in evidenza con le label originali.' },
   tv: { it: 'TV', en: 'TV', image: 'assets/tv.png', width: 1671, height: 941, alt: 'Pagina TV di Emiliano Palmieri', caption: 'TV — programmi, sigle, interventi e collegamenti video.' },
-  pubblicita: { it: 'Brand', en: 'Brand', image: 'assets/pubblicita.png', width: 1671, height: 941, alt: 'Pagina Brand di Emiliano Palmieri: FABA+, Ceramol, ATR e Madison Cinemas', caption: 'Brand — campagne, spot e identità sonore.' },
+  pubblicita: { it: 'Brand', en: 'Brand', image: 'assets/brand.webp', width: 1671, height: 941, alt: 'Pagina Brand di Emiliano Palmieri: FABA+, Ceramol, ATR e Madison Cinemas', caption: 'Brand — campagne, spot e identità sonore.' },
   libri: { it: 'Libri', en: 'Books', image: 'assets/libri-kindle-background.png', width: 1670, height: 941, alt: 'Pagina Libri di Emiliano Palmieri con Twinkie in edizione digitale', caption: 'Libri — Twinkie in edizione Kindle.' },
   studio: { it: 'Studio e contatti', en: 'Studio & contact', image: 'assets/studio.png', width: 1672, height: 941, alt: 'Pagina Studio di Emiliano Palmieri', caption: 'La Forma della Voce Studio — servizi di produzione e contatti diretti.' },
   multimedia: { it: 'Multimedia', en: 'Multimedia', image: 'assets/multimedia.png', width: 1670, height: 941, alt: 'Pagina Multimedia di Emiliano Palmieri', caption: 'Multimedia — progetti per bambini, FABA+ e contenuti interattivi.' },
@@ -360,10 +360,10 @@ function hotSpotsFor(slug) {
     { href: 'https://www.youtube.com/watch?v=p_CigYMjfUA', label: 'Guarda Silent Land', x: 50.7, y: 67.1, w: 23.5, h: 26.0 }
   ];
   if (slug === 'pubblicita') return [...menu,
-    { href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view', label: 'Guarda lo spot FABA+', x: 1.7, y: 32.2, w: 31.8, h: 36.5 },
-    { href: 'https://ceramol.it/', label: 'Apri Ceramol', x: 34.41, y: 32.2, w: 15.32, h: 36.0 },
-    { href: 'https://www.atr-aircraft.com/about-us/media-hub/video/', label: 'Apri il contenuto ATR', x: 50.51, y: 32.2, w: 31.96, h: 36.0 },
-    { action: 'madison', label: language === 'it' ? 'Scopri il sound logo di Madison Cinemas' : 'Discover the Madison Cinemas sound logo', x: 83.24, y: 32.2, w: 15.38, h: 36.0 }
+    { href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view', label: 'Guarda lo spot FABA+', x: 1.68, y: 32.2, w: 23.64, h: 36.0 },
+    { href: 'https://ceramol.it/', label: 'Apri Ceramol', x: 26.12, y: 32.2, w: 23.64, h: 36.0 },
+    { href: 'https://www.atr-aircraft.com/about-us/media-hub/video/', label: 'Apri il contenuto ATR', x: 50.57, y: 32.2, w: 23.64, h: 36.0 },
+    { action: 'madison', label: language === 'it' ? 'Scopri il sound logo di Madison Cinemas' : 'Discover the Madison Cinemas sound logo', x: 74.99, y: 32.2, w: 23.64, h: 36.0 }
   ];
   if (slug === 'libri') return [...menu, { href: 'https://www.amazon.it/dp/B0DDL6G547', label: 'Acquista Twinkie su Amazon Kindle', x: 52.0, y: 63.5, w: 23.5, h: 7.8 }];
   if (slug === 'studio') return [...menu, { href: 'mailto:studio@emilianopalmieri.net?subject=Richiesta%20informazioni', label: language === 'it' ? 'Scrivi allo studio' : 'Write to the studio', x: 4.6, y: 85.8, w: 20.4, h: 7.0 }];
