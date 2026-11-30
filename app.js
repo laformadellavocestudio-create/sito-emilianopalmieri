@@ -56,8 +56,8 @@ const theatreProductions = {
     role: { it: 'Adattamento italiano premiato MTI 2019', en: 'MTI 2019 award-winning Italian adaptation' },
     summary: { it: 'La prima edizione italiana del musical con musica e testi di Cyndi Lauper. Emiliano Palmieri cura l’adattamento delle liriche, riconosciuto con il premio MTI 2019 per il miglior adattamento.', en: 'The first Italian production of the musical with music and lyrics by Cyndi Lauper. Emiliano Palmieri adapted the lyrics, receiving the 2019 MTI award for best adaptation.' },
     facts: [['Ruolo', 'Role', 'Adattamento italiano delle liriche', 'Italian lyric adaptation'], ['Musica e testi', 'Music and lyrics', 'Cyndi Lauper', 'Cyndi Lauper'], ['Libretto', 'Book', 'Harvey Fierstein', 'Harvey Fierstein'], ['Regia', 'Director', 'Claudio Insegno', 'Claudio Insegno']],
-    crop: 'kinky', source: { it: 'Approfondimento sulla produzione', en: 'Production background', href: 'https://it.wikipedia.org/wiki/Kinky_Boots_(musical)' },
-    media: [['Video e materiali', 'Video and materials', 'Ricerca della produzione italiana', 'Italian production search', 'https://www.youtube.com/results?search_query=Kinky+Boots+Claudio+Insegno+Emiliano+Palmieri']]
+    crop: 'kinky', source: { it: 'Recensione sullo spettacolo', en: 'Review of the show', href: 'https://www.rivistamusical.com/review-kinky-boots/' },
+    media: [['Video e materiali', 'Video and materials', 'Ricerca della produzione italiana', 'Italian production search', 'https://www.youtube.com/results?search_query=Kinky+Boots+Claudio+Insegno+Emiliano+Palmieri'], ['Approfondimento', 'Background', 'Kinky Boots · Wikipedia', 'Kinky Boots · Wikipedia', 'https://it.wikipedia.org/wiki/Kinky_Boots_(musical)']]
   },
   'teatro-peter-pan': {
     title: { it: 'Peter Pan', en: 'Peter Pan' },
