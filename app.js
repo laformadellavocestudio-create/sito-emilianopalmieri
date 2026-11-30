@@ -47,8 +47,8 @@ const theatreProductions = {
     image: 'https://unavaligiariccadisogni.wordpress.com/wp-content/uploads/2019/11/locandina-web-con-credits.jpg?h=595&w=417',
     imageAlt: { it: 'Locandina italiana di Sweeney Todd', en: 'Italian Sweeney Todd poster' },
     imageCredit: { it: 'Locandina di produzione · fonte Una valigia ricca di sogni', en: 'Production poster · source Una valigia ricca di sogni' },
-    source: { it: 'Recensione e crediti', en: 'Review and credits', href: 'https://www.broadwayworld.com/italy/article/BWW-Review-SWEENEY-TODD-IL-DIABOLICO-BARBIERE-DI-FLEEET-STREET-al-Teatro-Olimpico-20191106' },
-    media: [['Video e materiali', 'Video and materials', 'Ricerca delle produzioni italiane', 'Italian production search', 'https://www.youtube.com/results?search_query=Sweeney+Todd+Claudio+Insegno+Emiliano+Palmieri']]
+    source: { it: 'Recensione e crediti', en: 'Review and credits', href: 'https://www.youtube.com/watch?v=eZ6q7tuZJXA' },
+    media: [['Recensione', 'Review', 'BroadwayWorld · Teatro Olimpico', 'BroadwayWorld · Teatro Olimpico', 'https://www.broadwayworld.com/italy/article/BWW-Review-SWEENEY-TODD-IL-DIABOLICO-BARBIERE-DI-FLEEET-STREET-al-Teatro-Olimpico-20191106'], ['Video e materiali', 'Video and materials', 'Ricerca delle produzioni italiane', 'Italian production search', 'https://www.youtube.com/results?search_query=Sweeney+Todd+Claudio+Insegno+Emiliano+Palmieri']]
   },
   'teatro-kinky': {
     title: { it: 'Kinky Boots', en: 'Kinky Boots' },
