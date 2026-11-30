@@ -6,7 +6,7 @@ const pages = {
   teatro: { it: 'Teatro', en: 'Theatre', image: 'assets/teatro.png', width: 1670, height: 941, alt: 'Pagina Teatro di Emiliano Palmieri', caption: 'Teatro — produzioni, spettacoli e partiture per la scena.' },
   discografia: { it: 'Discografia', en: 'Discography', image: 'assets/discografia.png', width: 1670, height: 942, alt: 'Pagina Discografia di Emiliano Palmieri', caption: 'Discografia — pubblicazioni in evidenza con le label originali.' },
   tv: { it: 'TV', en: 'TV', image: 'assets/tv.png', width: 1671, height: 941, alt: 'Pagina TV di Emiliano Palmieri', caption: 'TV — programmi, sigle, interventi e collegamenti video.' },
-  pubblicita: { it: 'Brand', en: 'Brand', image: 'assets/pubblicita.png', width: 1671, height: 941, alt: 'Pagina Brand di Emiliano Palmieri', caption: 'Brand — campagne, spot e identità sonore.' },
+  pubblicita: { it: 'Brand', en: 'Brand', image: 'assets/pubblicita.png', width: 1671, height: 941, alt: 'Pagina Brand di Emiliano Palmieri: FABA+, Ceramol, ATR e Madison Cinemas', caption: 'Brand — campagne, spot e identità sonore.' },
   libri: { it: 'Libri', en: 'Books', image: 'assets/libri-kindle-background.png', width: 1670, height: 941, alt: 'Pagina Libri di Emiliano Palmieri con Twinkie in edizione digitale', caption: 'Libri — Twinkie in edizione Kindle.' },
   studio: { it: 'Studio e contatti', en: 'Studio & contact', image: 'assets/studio.png', width: 1672, height: 941, alt: 'Pagina Studio di Emiliano Palmieri', caption: 'La Forma della Voce Studio — servizi di produzione e contatti diretti.' },
   multimedia: { it: 'Multimedia', en: 'Multimedia', image: 'assets/multimedia.png', width: 1670, height: 941, alt: 'Pagina Multimedia di Emiliano Palmieri', caption: 'Multimedia — progetti per bambini, FABA+ e contenuti interattivi.' },
@@ -350,8 +350,9 @@ function hotSpotsFor(slug) {
   ];
   if (slug === 'pubblicita') return [...menu,
     { href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view', label: 'Guarda lo spot FABA+', x: 1.7, y: 32.2, w: 31.8, h: 36.5 },
-    { href: 'https://ceramol.it/', label: 'Apri Ceramol', x: 34.3, y: 32.2, w: 31.8, h: 36.5 },
-    { href: 'https://www.atr-aircraft.com/about-us/media-hub/video/', label: 'Apri il contenuto ATR', x: 66.8, y: 32.2, w: 31.8, h: 36.5 }
+    { href: 'https://ceramol.it/', label: 'Apri Ceramol', x: 34.41, y: 32.2, w: 15.32, h: 36.0 },
+    { href: 'https://www.atr-aircraft.com/about-us/media-hub/video/', label: 'Apri il contenuto ATR', x: 50.51, y: 32.2, w: 31.96, h: 36.0 },
+    { action: 'madison', label: language === 'it' ? 'Scopri il sound logo di Madison Cinemas' : 'Discover the Madison Cinemas sound logo', x: 83.24, y: 32.2, w: 15.38, h: 36.0 }
   ];
   if (slug === 'libri') return [...menu, { href: 'https://www.amazon.it/dp/B0DDL6G547', label: 'Acquista Twinkie su Amazon Kindle', x: 52.0, y: 63.5, w: 23.5, h: 7.8 }];
   if (slug === 'studio') return [...menu, { href: 'mailto:studio@emilianopalmieri.net?subject=Richiesta%20informazioni', label: language === 'it' ? 'Scrivi allo studio' : 'Write to the studio', x: 4.6, y: 85.8, w: 20.4, h: 7.0 }];
@@ -375,6 +376,7 @@ function renderHotspots(slug) {
     node.setAttribute('aria-label', label);
     node.addEventListener('click', () => {
       if (action === 'language') return toggleLanguage();
+      if (action === 'madison') { const card = advertisingLinks.querySelector('.madison-card'); if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.classList.add('search-hit'); window.setTimeout(() => card.classList.remove('search-hit'), 2400); } return; }
       if (href) return window.open(href, '_blank', 'noopener,noreferrer');
       return goTo(target);
     });
@@ -548,6 +550,8 @@ function renderPageOverlays(slug) {
 
 function renderLinkCards(container, items) {
   container.innerHTML = items.map(item => {
+    const inner = `<span class="info-link-kicker">${escapeHTML(item.kicker[language])}</span><strong>${escapeHTML(item.title[language])}</strong><p>${escapeHTML(item.text[language])}</p>`;
+    if (!item.href) return `<article class="info-link-card info-link-card--static ${escapeHTML(item.className || '')}">${inner}</article>`;
     const newWindow = item.href.startsWith('mailto:') ? '' : ' target="_blank" rel="noreferrer"';
     return `<a class="info-link-card ${escapeHTML(item.className || '')}" href="${escapeHTML(item.href)}"${newWindow}><span class="info-link-kicker">${escapeHTML(item.kicker[language])}</span><strong>${escapeHTML(item.title[language])}</strong><p>${escapeHTML(item.text[language])}</p><i aria-hidden="true">${item.href.startsWith('mailto:') ? '✉' : '↗'}</i></a>`;
   }).join('');
@@ -576,7 +580,8 @@ function renderAdvertisingPanel() {
   renderLinkCards(advertisingLinks, [
     { kicker: { it: 'FABA+ × CERAMOL', en: 'FABA+ × CERAMOL' }, title: { it: 'Bagnetto e Cambio pannolino', en: 'Bath time and Nappy change' }, text: { it: 'Le due canzoni originali scritte per la routine quotidiana dello spot in sinergia.', en: 'The two original songs written for the daily routine in the collaborative spot.' }, href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view' },
     { kicker: { it: 'FABA+', en: 'FABA+' }, title: { it: 'Guarda lo spot', en: 'Watch the spot' }, text: { it: 'Apri il contenuto video FABA+ collegato alla campagna.', en: 'Open the FABA+ video content linked to the campaign.' }, href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view' },
-    { kicker: { it: 'CERAMOL', en: 'CERAMOL' }, title: { it: 'Scopri Ceramol', en: 'Discover Ceramol' }, text: { it: 'Brand partner della stessa campagna in sinergia.', en: 'Brand partner in the same collaborative campaign.' }, href: 'https://ceramol.it/' }
+    { kicker: { it: 'CERAMOL', en: 'CERAMOL' }, title: { it: 'Scopri Ceramol', en: 'Discover Ceramol' }, text: { it: 'Brand partner della stessa campagna in sinergia.', en: 'Brand partner in the same collaborative campaign.' }, href: 'https://ceramol.it/' },
+    { className: 'madison-card', kicker: { it: 'MADISON CINEMAS · SOUND LOGO', en: 'MADISON CINEMAS · SOUND LOGO' }, title: { it: 'Il suono che apre ogni film', en: 'The sound that opens every film' }, text: { it: 'Su proposta del gruppo Madison e di Humus design agency, Emiliano Palmieri ha ricreato il sound logo che precede le proiezioni nelle sale Madison: pochi secondi di musica per dare voce al claim “Dove ogni storia è la tua.”', en: 'Commissioned by the Madison group and Humus design agency, Emiliano Palmieri recreated the sound logo that precedes every screening in Madison cinemas: a few seconds of music giving voice to the claim “Where every story is yours.”' } }
   ]);
 }
 

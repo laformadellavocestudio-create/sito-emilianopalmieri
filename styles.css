@@ -969,6 +969,9 @@ button { cursor: pointer; }
 .info-link-card strong { display: block; max-width: 18ch; margin-top: .9rem; font-family: Georgia, 'Times New Roman', serif; font-size: 1.5rem; font-weight: 500; line-height: 1.04; }
 .info-link-card p { max-width: 30ch; margin: .75rem 0 0; color: #d2c7b8; font-family: Georgia, 'Times New Roman', serif; font-size: .86rem; line-height: 1.48; }
 .info-link-card i { position: absolute; right: 1rem; bottom: .85rem; color: var(--gold-soft); font-size: 1.1rem; font-style: normal; }
+.info-link-card--static { cursor: default; }
+.info-link-card--static:hover { background: inherit; border-color: var(--line); }
+.info-link-card--static:hover::before { transform: scaleX(.15); }
 .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
 .service-card {
   position: relative;
