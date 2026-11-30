@@ -650,6 +650,35 @@ function renderDetail(detail) {
   detailView.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => goTo(button.dataset.go)));
 }
 
+
+// ---- News in Home: ogni notizia resta visibile per "days" giorni dalla data "start", poi sparisce da sola ----
+const newsItems = [
+  {
+    id: 'christmas-spirit-everywhere-2026', start: '2026-11-30', days: 15,
+    title: { it: 'Christmas Spirit Everywhere', en: 'Christmas Spirit Everywhere' },
+    text: { it: 'Il duetto natalizio di Garryson Rochelle e Giulia Luzi, scritto e prodotto da Emiliano Palmieri.', en: 'The Christmas duet by Garryson Rochelle and Giulia Luzi, written and produced by Emiliano Palmieri.' },
+    action: { it: 'Ascolta su YouTube', en: 'Listen on YouTube' }, href: 'https://youtu.be/FXW86wF_VSw'
+  }
+];
+const newsAlerts = document.querySelector('#news-alerts');
+function activeNews(now = new Date()) {
+  return newsItems.filter(item => {
+    const start = new Date(`${item.start}T00:00:00`); const end = new Date(start); end.setDate(end.getDate() + (item.days || 15));
+    return now >= start && now < end;
+  }).sort((a, b) => b.start.localeCompare(a.start)).slice(0, 3);
+}
+function dismissedNews() { try { return JSON.parse(localStorage.getItem('ep-news-dismissed') || '[]'); } catch (error) { return []; } }
+function renderNewsAlerts(slug) {
+  const items = slug === 'home' ? activeNews().filter(item => !dismissedNews().includes(item.id)) : [];
+  newsAlerts.hidden = !items.length;
+  newsAlerts.setAttribute('aria-label', language === 'it' ? 'Novità' : 'News');
+  newsAlerts.innerHTML = items.map(item => `<article class="news-alert"><span class="news-alert__label">${language === 'it' ? 'NOVITÀ' : 'NEWS'}</span><div class="news-alert__copy"><strong>${escapeHTML(item.title[language])}</strong><p>${escapeHTML(item.text[language])}</p></div><a class="news-alert__link" href="${escapeHTML(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.action[language])} <i aria-hidden="true">↗</i></a><button class="news-alert__close" type="button" data-news="${escapeHTML(item.id)}" aria-label="${language === 'it' ? 'Chiudi questa notizia' : 'Close this news'}">×</button></article>`).join('');
+  newsAlerts.querySelectorAll('[data-news]').forEach(button => button.addEventListener('click', () => {
+    try { localStorage.setItem('ep-news-dismissed', JSON.stringify([...dismissedNews(), button.dataset.news])); } catch (error) { /* nessuna memoria disponibile */ }
+    button.closest('.news-alert').remove(); if (!newsAlerts.children.length) newsAlerts.hidden = true;
+  }));
+}
+
 function render() {
   const slug = currentSlug(); const page = pages[slug]; const isDetail = page.type === 'detail'; const isBio = page.type === 'bio'; const isInner = isDetail || isBio; const hidePreview = isInner || slug === 'tv';
   document.documentElement.lang = language; document.title = `${page[language]} — Emiliano Palmieri`;
@@ -661,6 +690,7 @@ function render() {
   search.placeholder = translations[language].search; desktopLanguage.textContent = language === 'it' ? 'EN' : 'IT'; mobileLanguage.textContent = language === 'it' ? 'EN' : 'IT';
   fullscreenButton.textContent = document.body.classList.contains('fullscreen-preview') ? translations[language].exitFullscreen : translations[language].fullscreen;
   renderPageOverlays(slug);
+  renderNewsAlerts(slug);
   if (isInner) {
     hotspots.replaceChildren();
     if (isBio) renderBio(); else renderDetail(page.detail);
@@ -707,6 +737,7 @@ function buildSearchIndex() {
     entries.push({ slug, title: String(title).trim(), section: pages[slug].type === 'detail' ? menuLabel('teatro') : pages[slug].type === 'bio' ? 'Home' : menuLabel(slug), haystack: normalizeSearch(`${title} ${text} ${pages[slug][language]}`) });
   };
   [...mainPageSlugs, 'servizi'].forEach(slug => add(slug, pages[slug][language], `${pages[slug].caption || ''} ${pages[slug].it} ${pages[slug].en}`));
+  activeNews().forEach(item => add('home', item.title[language], `${item.text[language]} novità news`));
   add('bio', pages.bio[language], language === 'it' ? 'biografia percorso chi sono autore compositore arrangiatore' : 'biography journey about author composer arranger');
   Object.entries(theatreProductions).forEach(([slug, detail]) => add(slug, detail.title[language], `${detail.eyebrow?.[language] || ''} ${detail.role?.[language] || ''} ${detail.summary?.[language] || ''} ${(detail.facts || []).map(fact => fact.join(' ')).join(' ')}`));
   mainPageSlugs.forEach(slug => hotSpotsFor(slug).forEach(spot => { if (spot.action || mainPageSlugs.includes(spot.target)) return; const title = cleanHotspotLabel(spot.label); if (title && !/^(il )?progetto$/i.test(title)) add(spot.target && pages[spot.target]?.type === 'detail' ? spot.target : slug, title, spot.label); }));
