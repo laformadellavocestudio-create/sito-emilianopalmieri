@@ -84,7 +84,7 @@ const theatreProductions = {
     summary: { it: 'Nuova creazione di MaggioDanza per MaggioBimbi: il racconto di Collodi diventa una partitura originale pensata per danza e pubblico giovane.', en: 'A new MaggioDanza creation for MaggioBimbi: Collodi’s tale becomes an original score conceived for dance and young audiences.' },
     facts: [['Ruolo', 'Role', 'Musica originale', 'Original music'], ['Testi', 'Lyrics', 'Anna Muscionico', 'Anna Muscionico'], ['Coreografie', 'Choreography', 'Francesco Ventriglia', 'Francesco Ventriglia'], ['Produzione', 'Production', 'MaggioDanza · Maggio Musicale Fiorentino', 'MaggioDanza · Maggio Musicale Fiorentino']],
     crop: 'pinocchio', source: { it: 'Archivio e notizie', en: 'Archive and news', href: 'https://maggiofiorentino.blogspot.com/2011/10/al-piccolo-teatro-torna-pinocchio.html?m=0' },
-    media: [['Approfondimenti', 'More information', 'Maggio Musicale Fiorentino', 'Maggio Musicale Fiorentino', 'https://www.youtube.com/results?search_query=Pinocchio+Maggio+Musicale+Fiorentino+Emiliano+Palmieri']]
+    media: [['Approfondimenti · Video', 'More information · Video', 'La storia di Pinocchio · balletto, MaggioDanza', 'The story of Pinocchio · ballet, MaggioDanza', 'https://www.youtube.com/watch?v=aNUbRX3d4FU']]
   },
   'teatro-zakharova': {
     title: { it: 'Zakharova Supergame', en: 'Zakharova Supergame' },
