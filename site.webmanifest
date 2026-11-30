@@ -1,0 +1,16 @@
+{
+  "name": "Emiliano Palmieri",
+  "short_name": "Emiliano Palmieri",
+  "description": "Sito ufficiale di Emiliano Palmieri, compositore, autore e arrangiatore.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0d0c0b",
+  "theme_color": "#0d0c0b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
