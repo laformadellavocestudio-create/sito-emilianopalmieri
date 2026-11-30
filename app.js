@@ -271,7 +271,6 @@ const detailView = document.querySelector('#detail-view');
 const theatreArchive = document.querySelector('#theatre-archive');
 const theatreArchiveGrid = document.querySelector('#theatre-archive-grid');
 const discographyLibrary = document.querySelector('#discography-library');
-const discographyPlayerNote = document.querySelector('#discography-player-note');
 const publicationGrid = document.querySelector('#publication-grid');
 const tvArchive = document.querySelector('#tv-archive');
 const tvArchiveMenu = document.querySelector('#tv-archive-menu');
@@ -422,7 +421,6 @@ function renderDiscographyLibrary() {
   const copyText = language === 'it' ? 'Ogni pubblicazione collegata apre la piattaforma indicata. I titoli privi di link restano consultabili nell’archivio.' : 'Each linked release opens the stated platform. Titles without a link remain visible in the archive.';
   discographyLibrary.querySelector('h2').textContent = titleText;
   discographyLibrary.querySelector('.archive-panel-heading > p:not(.eyebrow)').textContent = copyText;
-  discographyPlayerNote.innerHTML = `<span>${language === 'it' ? 'ANTEPRIMA AUDIO' : 'AUDIO PREVIEW'}</span><div><strong>M’ama o M’amerà</strong><p>${language === 'it' ? 'Il player sarà attivato esclusivamente con un edit autorizzato del ritornello: qui non viene incorporata la versione integrale.' : 'The player will only be activated with an authorised chorus edit: the full version is not embedded here.'}</p></div><a href="https://www.discogs.com/it/release/8805084-Mariangela-MAma-O-MAmer%C3%A0" target="_blank" rel="noreferrer">${language === 'it' ? 'Apri la scheda Discogs' : 'Open the Discogs listing'} <i aria-hidden="true">↗</i></a>`;
   publicationGrid.innerHTML = discographyItems.map(item => {
     const body = `<span>${escapeHTML(item.artist)}</span><strong>${escapeHTML(item.title)}</strong><i>${escapeHTML(item.platform)}${item.href ? ' ↗' : ''}</i>`;
     return item.href

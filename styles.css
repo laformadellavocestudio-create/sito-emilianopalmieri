@@ -962,21 +962,6 @@ button { cursor: pointer; }
 .archive-cover-card:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
 
 .discography-library { background: linear-gradient(145deg, #0e0d0c, #151009); }
-.discography-player-note {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  margin: 0 0 1.2rem;
-  padding: 1rem 1.15rem;
-  background: #17130e;
-  border: 1px solid rgba(223,169,70,.46);
-}
-.discography-player-note > span { color: var(--gold-soft); font-size: .62rem; font-weight: 700; letter-spacing: .14em; }
-.discography-player-note strong { display: block; color: var(--paper); font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-weight: 500; }
-.discography-player-note p { margin: .3rem 0 0; color: #cfc4b4; font-size: .78rem; line-height: 1.45; }
-.discography-player-note a { color: var(--gold-soft); font-size: .75rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.discography-player-note a:hover, .discography-player-note a:focus-visible { color: var(--paper); outline: none; }
 .publication-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
 .publication-grid a, .publication-card {
   display: flex;
@@ -1257,8 +1242,6 @@ body.fullscreen-preview .preview-stage img { width: min(100vw, 1778px); }
   .archive-panel-heading h2 { font-size: 2.2rem; }
   .archive-cover-grid, .tv-archive-grid, .link-card-grid, .contact-link-grid, .service-grid, .bio-columns, .bio-timeline { grid-template-columns: 1fr; }
   .archive-cover-card { min-height: 20rem; }
-  .discography-player-note { grid-template-columns: 1fr; gap: .55rem; }
-  .discography-player-note a { white-space: normal; }
   .publication-grid { grid-template-columns: 1fr 1fr; }
   .bio-hero h1 { max-width: 10ch; font-size: clamp(2.8rem, 14vw, 4.4rem); }
   .detail-source--outline { margin-left: 0; }
@@ -1268,3 +1251,4 @@ body.fullscreen-preview .preview-stage img { width: min(100vw, 1778px); }
 @media (min-width: 721px) {
   .mobile-language { display: none; }
 }
+
