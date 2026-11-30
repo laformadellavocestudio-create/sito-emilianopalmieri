@@ -675,6 +675,62 @@ button { cursor: pointer; }
 .news-credits { margin-top: 2rem; }
 .news-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
 .news-more { max-width: 30rem; }
+.track-player { box-sizing: border-box; display: grid; align-items: center; color: #f5eee3; font-family: Georgia, 'Times New Roman', serif; }
+.track-player button { display: grid; place-items: center; padding: 0; color: #f5eee3; background: none; border: 0; cursor: pointer; }
+.track-player svg { width: 100%; height: 100%; fill: currentColor; }
+.track-player__play { color: #1a1208 !important; background: radial-gradient(circle at 35% 30%, #f6c66b, #e19a35) !important; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,214,140,.4); }
+.track-player .i-pause, .track-player.is-playing .i-play { display: none; }
+.track-player.is-playing .i-pause { display: block; }
+.track-player button:hover, .track-player button:focus-visible { filter: brightness(1.15); outline: none; }
+.track-player button:focus-visible, .track-player__wave:focus-visible { outline: 2px solid #f0c45c; outline-offset: 3px; }
+.track-player__controls { display: flex; align-items: center; }
+.track-player__cover { display: block; width: 100%; height: auto; object-fit: cover; }
+.track-player__title { font-style: italic; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-player__wave { display: flex; align-items: center; height: 100%; cursor: pointer; }
+.track-player__wave i { flex: 1; height: var(--h); min-height: 8%; background: rgba(238,196,92,.38); border-radius: 2px; transition: background .2s ease; }
+.track-player__wave i.is-past { background: #f0c45c; }
+.track-player__time { font-style: italic; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.track-player__volume { display: flex; align-items: center; color: #e9e1d4; }
+.track-player__volume svg { flex: none; fill: currentColor; }
+.track-player__volume input { flex: 1; min-width: 0; accent-color: #f0c45c; cursor: pointer; }
+/* versione sopra l'immagine (desktop): copre esattamente il player disegnato */
+.track-player--stage {
+  position: absolute; left: 2.45%; top: 78.1%; width: 95.05%; height: 9.4%;
+  grid-template-columns: 11.5% 6.5% 15% minmax(0, 1fr) 9% 14.5%;
+  column-gap: 1.4%; padding: 0 1.6%;
+  background: linear-gradient(90deg, #0d0b08, #060504 60%, #0d0b08);
+  border: 1px solid #e3b84f; border-radius: 1.2cqw; box-shadow: 0 0 1.2cqw rgba(227,184,79,.18) inset;
+  pointer-events: auto; font-size: 1.55cqw;
+}
+.track-player--stage .track-player__controls { gap: 1.1cqw; padding-right: 1.3cqw; border-right: 1px solid rgba(227,184,79,.7); height: 60%; }
+.track-player--stage .track-player__prev, .track-player--stage .track-player__next { width: 1.6cqw; height: 1.6cqw; }
+.track-player--stage .track-player__play { flex: none; width: 3.4cqw; height: 3.4cqw; }
+.track-player--stage .track-player__play svg { width: 55%; height: 55%; }
+.track-player--stage .track-player__cover { height: 3.9cqw; }
+.track-player--stage .track-player__title { font-size: 1.75cqw; }
+.track-player--stage .track-player__wave { height: 2.4cqw; gap: .18cqw; }
+.track-player--stage .track-player__time { font-size: 1.1cqw; text-align: center; }
+.track-player--stage .track-player__volume { gap: .9cqw; padding-left: 1.3cqw; border-left: 1px solid rgba(227,184,79,.7); height: 60%; }
+.track-player--stage .track-player__volume svg { width: 1.9cqw; height: 1.9cqw; }
+.track-player--mobile { display: none; }
+@media (max-width: 720px) {
+  .track-player--mobile {
+    display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; grid-template-areas: "cover title time" "controls wave wave" "volume volume volume";
+    gap: .7rem .8rem; margin: 1rem 1rem; padding: .9rem; background: #0c0a08; border: 1px solid #e3b84f; border-radius: .9rem;
+  }
+  .track-player--mobile .track-player__cover { grid-area: cover; width: 3.4rem; border-radius: 2px; }
+  .track-player--mobile .track-player__title { grid-area: title; font-size: 1.15rem; }
+  .track-player--mobile .track-player__time { grid-area: time; font-size: .82rem; color: #d6cbbd; }
+  .track-player--mobile .track-player__controls { grid-area: controls; gap: .55rem; padding-right: .5rem; }
+  .track-player--mobile .track-player__prev, .track-player--mobile .track-player__next { width: 1.6rem; height: 2.75rem; }
+  .track-player--mobile .track-player__prev svg, .track-player--mobile .track-player__next svg { width: 1rem; height: 1rem; }
+  .track-player--mobile .track-player__play { flex: none; width: 2.75rem; height: 2.75rem; aspect-ratio: 1; }
+  .track-player--mobile .track-player__play svg { width: 1.25rem; height: 1.25rem; }
+  .track-player--mobile .track-player__wave { grid-area: wave; height: 2.4rem; gap: 2px; }
+  .track-player--mobile .track-player__wave i:nth-child(2n) { display: none; }
+  .track-player--mobile .track-player__volume { grid-area: volume; gap: .6rem; min-height: 2.75rem; }
+  .track-player--mobile .track-player__volume svg { width: 1.3rem; height: 1.3rem; }
+}
 .preview-caption {
   max-width: 1672px;
   margin: .85rem auto 0;

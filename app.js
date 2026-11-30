@@ -358,7 +358,6 @@ function hotSpotsFor(slug) {
     { href: 'https://www.youtube.com/results?search_query=Winx+Club+The+Magic+is+Back+Going+Home+official', label: 'Apri Going Home', x: 26.6, y: 54.7, w: 23.0, h: 20.2 },
     { href: 'https://www.youtube.com/results?search_query=Winx+Club+The+Magic+is+Back+Winx+of+Courage+official', label: 'Apri Winx of Courage', x: 50.9, y: 54.7, w: 23.0, h: 20.2 },
     { href: 'https://www.youtube.com/results?search_query=Gormiti+The+New+Era+New+Age+official', label: 'Apri New Age Gormiti', x: 75.0, y: 54.7, w: 22.7, h: 20.2 },
-    { href: 'https://www.discogs.com/it/release/8805084-Mariangela-MAma-O-MAmer%C3%A0', label: 'Apri la pubblicazione M’ama o M’amerà', x: 2.4, y: 78.0, w: 95.2, h: 10.2 },
     { href: 'https://music.apple.com/us/artist/emiliano-palmieri/273748841', label: 'Apri catalogo Apple Music', x: 30.0, y: 91.0, w: 15.6, h: 6.3 },
     { href: 'https://music.amazon.in/albums/B0H5XFSM85', label: 'Apri Amazon Music', x: 46.3, y: 91.0, w: 17.0, h: 6.3 },
     { href: 'https://open.spotify.com/search/Emiliano%20Palmieri', label: 'Apri Spotify', x: 64.0, y: 91.0, w: 15.4, h: 6.3 }
@@ -721,6 +720,52 @@ function renderNewsAlerts(slug) {
   }));
 }
 
+
+// ---- Player audio della Discografia (M’ama o M’amerà): un solo audio condiviso tra versione desktop e smartphone ----
+const featuredTrack = { title: 'M’ama o M’amerà', src: 'assets/audio/mama-o-mamera.mp3', cover: 'assets/cover-mama-o-mamera.webp', peaks: [0.9, 0.78, 0.98, 0.68, 0.97, 0.66, 0.84, 0.8, 0.81, 0.89, 0.7, 0.93, 0.72, 0.99, 0.74, 0.8, 0.64, 0.65, 0.87, 0.72, 0.88, 0.72, 0.93, 0.72, 0.93, 0.76, 0.8, 0.88, 0.81, 0.86, 0.77, 0.92, 0.69, 0.91, 1.0, 0.95, 0.82, 0.88, 0.88, 0.79, 0.96, 0.63, 0.95, 0.72, 0.97, 0.68, 0.83, 0.83, 0.76, 0.93, 0.77, 0.86, 0.63, 0.93, 0.65, 0.75, 0.79, 0.8, 0.89, 0.75, 0.92, 0.74, 0.93, 0.76, 0.88, 0.67, 0.77, 0.8, 0.8, 0.93, 0.92, 0.69, 0.46, 0.48, 0.43, 0.39, 0.36, 0.33, 0.43, 0.33, 0.41, 0.38, 0.32, 0.27, 0.23, 0.2, 0.15, 0.13, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12] };
+let trackAudio = null; const trackViews = new Set();
+function formatTime(value) { if (!Number.isFinite(value)) return '0:00'; const m = Math.floor(value / 60); const sec = Math.floor(value % 60); return `${m}:${String(sec).padStart(2, '0')}`; }
+function getTrackAudio() {
+  if (trackAudio) return trackAudio;
+  trackAudio = new Audio(); trackAudio.preload = 'metadata'; trackAudio.src = featuredTrack.src; trackAudio.volume = 0.85;
+  ['timeupdate', 'play', 'pause', 'ended', 'loadedmetadata', 'volumechange'].forEach(type => trackAudio.addEventListener(type, () => trackViews.forEach(update => update())));
+  return trackAudio;
+}
+function createTrackPlayer(variant) {
+  const audio = getTrackAudio();
+  const root = document.createElement('section');
+  root.className = `track-player track-player--${variant}`;
+  root.setAttribute('aria-label', language === 'it' ? `Player: ${featuredTrack.title}` : `Player: ${featuredTrack.title}`);
+  const bars = featuredTrack.peaks.map((peak, index) => `<i style="--h:${Math.round(peak * 100)}%" data-i="${index}"></i>`).join('');
+  root.innerHTML = `<div class="track-player__controls"><button type="button" class="track-player__prev" aria-label="${language === 'it' ? 'Ricomincia' : 'Restart'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button type="button" class="track-player__play" aria-label="${language === 'it' ? 'Riproduci' : 'Play'}"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button type="button" class="track-player__next" aria-label="${language === 'it' ? 'Avanti di 10 secondi' : 'Forward 10 seconds'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+    <img class="track-player__cover" src="${featuredTrack.cover}" alt="" width="258" height="195"><strong class="track-player__title">${featuredTrack.title}</strong>
+    <div class="track-player__wave" role="slider" tabindex="0" aria-label="${language === 'it' ? 'Posizione nel brano' : 'Track position'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${bars}</div>
+    <span class="track-player__time">0:00 / 0:00</span>
+    <label class="track-player__volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><input type="range" min="0" max="1" step="0.01" value="${audio.volume}" aria-label="${language === 'it' ? 'Volume' : 'Volume'}"></label>`;
+  const play = root.querySelector('.track-player__play'); const wave = root.querySelector('.track-player__wave'); const time = root.querySelector('.track-player__time'); const volume = root.querySelector('input[type=range]');
+  const barNodes = [...wave.children];
+  const update = () => {
+    if (!root.isConnected) { if (root.dataset.mounted) trackViews.delete(update); return; }
+    root.dataset.mounted = '1';
+    const progress = audio.duration ? audio.currentTime / audio.duration : 0;
+    root.classList.toggle('is-playing', !audio.paused);
+    play.setAttribute('aria-label', audio.paused ? (language === 'it' ? 'Riproduci' : 'Play') : (language === 'it' ? 'Pausa' : 'Pause'));
+    time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+    const cut = Math.round(progress * barNodes.length); barNodes.forEach((bar, index) => bar.classList.toggle('is-past', index < cut));
+    wave.setAttribute('aria-valuenow', String(Math.round(progress * 100))); volume.value = audio.volume;
+  };
+  trackViews.add(update);
+  play.addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+  root.querySelector('.track-player__prev').addEventListener('click', () => { audio.currentTime = 0; update(); });
+  root.querySelector('.track-player__next').addEventListener('click', () => { if (audio.duration) audio.currentTime = Math.min(audio.duration - 0.1, audio.currentTime + 10); update(); });
+  const seek = event => { const box = wave.getBoundingClientRect(); const ratio = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)); if (audio.duration) { audio.currentTime = ratio * audio.duration; update(); } };
+  wave.addEventListener('click', seek);
+  wave.addEventListener('keydown', event => { if (!audio.duration) return; if (event.key === 'ArrowRight') audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); else if (event.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5); else if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); play.click(); } });
+  volume.addEventListener('input', () => { audio.volume = Number(volume.value); });
+  requestAnimationFrame(update);
+  return root;
+}
+
 function render() {
   const slug = currentSlug(); const page = pages[slug]; const isDetail = page.type === 'detail'; const isBio = page.type === 'bio' || page.type === 'news'; const isInner = isDetail || isBio; const hidePreview = isInner || slug === 'tv';
   document.documentElement.lang = language; document.title = `${page[language]} — Emiliano Palmieri`;
@@ -733,6 +778,10 @@ function render() {
   fullscreenButton.textContent = document.body.classList.contains('fullscreen-preview') ? translations[language].exitFullscreen : translations[language].fullscreen;
   renderPageOverlays(slug);
   renderNewsAlerts(slug);
+  if (slug === 'discografia') {
+    pageOverlays.append(createTrackPlayer('stage'));
+    mobileStageSummarySlot.prepend(createTrackPlayer('mobile'));
+  } else if (trackAudio && !trackAudio.paused) trackAudio.pause();
   if (isInner) {
     hotspots.replaceChildren();
     if (page.type === 'news') renderNews(page.news); else if (isBio) renderBio(); else renderDetail(page.detail);
