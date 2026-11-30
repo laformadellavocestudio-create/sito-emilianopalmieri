@@ -691,7 +691,82 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.querySelector('span:last-child').textContent = open ? (language === 'it' ? 'Chiudi' : 'Close') : 'Menu';
 });
-search.addEventListener('input', () => { const query = search.value.trim().toLocaleLowerCase(language === 'it' ? 'it-IT' : 'en-US'); navButtons.forEach(button => { button.hidden = !button.textContent.toLocaleLowerCase(language === 'it' ? 'it-IT' : 'en-US').includes(query); }); });
+// ---- Ricerca nel sito: cerca in pagine, spettacoli, pubblicazioni, archivio TV, link e servizi ----
+const searchResults = document.querySelector('#search-results');
+let searchIndex = null; let searchIndexLanguage = null; let searchMatches = []; let searchActive = -1;
+function normalizeSearch(value) { return String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim(); }
+function cleanHotspotLabel(label) { return String(label || '').replace(/^(apri|guarda|ascolta|acquista|scopri|open|watch|listen|buy|discover)\s+(il|lo|la|i|gli|le|l'|the)?\s*/i, '').trim(); }
+function buildSearchIndex() {
+  const entries = []; const seen = new Set();
+  const add = (slug, title, text = '') => {
+    if (!pages[slug] || !title) return;
+    const key = `${slug}|${normalizeSearch(title).replace(/^(il|lo|la|i|gli|le|l'|the) /, '')}`; if (seen.has(key)) return; seen.add(key);
+    entries.push({ slug, title: String(title).trim(), section: pages[slug].type === 'detail' ? menuLabel('teatro') : pages[slug].type === 'bio' ? 'Home' : menuLabel(slug), haystack: normalizeSearch(`${title} ${text} ${pages[slug][language]}`) });
+  };
+  [...mainPageSlugs, 'servizi'].forEach(slug => add(slug, pages[slug][language], `${pages[slug].caption || ''} ${pages[slug].it} ${pages[slug].en}`));
+  add('bio', pages.bio[language], language === 'it' ? 'biografia percorso chi sono autore compositore arrangiatore' : 'biography journey about author composer arranger');
+  Object.entries(theatreProductions).forEach(([slug, detail]) => add(slug, detail.title[language], `${detail.eyebrow?.[language] || ''} ${detail.role?.[language] || ''} ${detail.summary?.[language] || ''} ${(detail.facts || []).map(fact => fact.join(' ')).join(' ')}`));
+  mainPageSlugs.forEach(slug => hotSpotsFor(slug).forEach(spot => { if (spot.action || mainPageSlugs.includes(spot.target)) return; const title = cleanHotspotLabel(spot.label); if (title && !/^(il )?progetto$/i.test(title)) add(spot.target && pages[spot.target]?.type === 'detail' ? spot.target : slug, title, spot.label); }));
+  const panels = [
+    ['teatro', renderTheatreArchive, [theatreArchiveGrid]], ['discografia', renderDiscographyLibrary, [publicationGrid]], ['tv', renderTVArchive, [tvArchiveGrid]],
+    ['soundtracks', renderSoundtracksPanel, [soundtracksLinks]], ['pubblicita', renderAdvertisingPanel, [advertisingLinks]], ['studio', renderStudioPanel, [studioServices, studioContacts]],
+    ['multimedia', renderMultimediaPanel, [multimediaLinks]], ['servizi', renderContactPanel, [contactLinks]]
+  ];
+  panels.forEach(([slug, renderPanel, containers]) => {
+    try { renderPanel(); } catch (error) { return; }
+    containers.forEach(container => container.querySelectorAll(':scope > a, :scope > button, :scope > div').forEach(card => {
+      const heading = card.querySelector('h3, strong'); const title = heading ? heading.textContent : card.textContent;
+      add(card.dataset.go && pages[card.dataset.go] ? card.dataset.go : slug, title, card.textContent);
+    }));
+  });
+  return entries;
+}
+function hideSearchResults() { searchResults.hidden = true; searchResults.replaceChildren(); search.setAttribute('aria-expanded', 'false'); searchActive = -1; }
+function highlightSearchTarget(title) {
+  const wanted = normalizeSearch(title); if (!wanted) return;
+  const candidates = [...document.querySelectorAll('.preview-main h3, .preview-main strong, .preview-main .hotspot, .detail-view h2, .detail-view h1')].filter(node => !node.closest('[hidden]'));
+  const target = candidates.find(node => normalizeSearch(node.textContent || node.getAttribute('aria-label')).includes(wanted) || normalizeSearch(node.getAttribute('aria-label')).includes(wanted));
+  if (!target) return;
+  const card = target.closest('a, button, article') || target;
+  card.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  card.classList.add('search-hit'); window.setTimeout(() => card.classList.remove('search-hit'), 2400);
+}
+function openSearchResult(index) {
+  const match = searchMatches[index]; if (!match) return;
+  hideSearchResults(); search.value = ''; search.blur();
+  goTo(match.slug);
+  window.setTimeout(() => highlightSearchTarget(match.title), 450);
+}
+function renderSearchResults() {
+  const query = normalizeSearch(search.value);
+  if (!query) { hideSearchResults(); return; }
+  if (!searchIndex || searchIndexLanguage !== language) { searchIndex = buildSearchIndex(); searchIndexLanguage = language; }
+  const words = query.split(' ');
+  searchMatches = searchIndex.filter(entry => words.every(word => entry.haystack.includes(word)))
+    .map(entry => { const title = normalizeSearch(entry.title); return { ...entry, score: (title.startsWith(query) ? 4 : 0) + (title.includes(query) ? 2 : 0) + (mainPageSlugs.includes(entry.slug) && title === normalizeSearch(entry.section) ? 1 : 0) }; })
+    .sort((a, b) => b.score - a.score).slice(0, 8);
+  searchActive = searchMatches.length ? 0 : -1;
+  searchResults.innerHTML = searchMatches.length
+    ? searchMatches.map((match, index) => `<button type="button" role="option" class="search-result" data-index="${index}" aria-selected="${index === searchActive}"><strong>${escapeHTML(match.title)}</strong><span>${escapeHTML(match.section)}</span></button>`).join('')
+    : `<p class="search-empty">${language === 'it' ? 'Nessun risultato. Prova con un altro titolo o nome.' : 'No results. Try another title or name.'}</p>`;
+  searchResults.querySelectorAll('[data-index]').forEach(button => button.addEventListener('click', () => openSearchResult(Number(button.dataset.index))));
+  searchResults.hidden = false; search.setAttribute('aria-expanded', 'true');
+}
+function moveSearchActive(step) {
+  if (!searchMatches.length) return;
+  searchActive = (searchActive + step + searchMatches.length) % searchMatches.length;
+  searchResults.querySelectorAll('[data-index]').forEach(button => button.setAttribute('aria-selected', String(Number(button.dataset.index) === searchActive)));
+  searchResults.querySelector(`[data-index="${searchActive}"]`)?.scrollIntoView({ block: 'nearest' });
+}
+search.addEventListener('input', renderSearchResults);
+search.addEventListener('focus', () => { if (search.value.trim()) renderSearchResults(); });
+search.addEventListener('keydown', event => {
+  if (event.key === 'ArrowDown') { event.preventDefault(); moveSearchActive(1); }
+  else if (event.key === 'ArrowUp') { event.preventDefault(); moveSearchActive(-1); }
+  else if (event.key === 'Enter') { event.preventDefault(); if (searchActive >= 0) openSearchResult(searchActive); }
+  else if (event.key === 'Escape') { search.value = ''; hideSearchResults(); }
+});
+document.addEventListener('click', event => { if (!event.target.closest('.search-box, .search-results')) hideSearchResults(); });
 fullscreenButton.addEventListener('click', () => { document.body.classList.toggle('fullscreen-preview'); render(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.classList.contains('fullscreen-preview')) { document.body.classList.remove('fullscreen-preview'); render(); } });
 render();

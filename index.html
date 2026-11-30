@@ -63,8 +63,9 @@
         <label class="search-box" for="page-search">
           <span class="search-icon" aria-hidden="true">⌕</span>
           <span class="sr-only">Cerca una pagina</span>
-          <input id="page-search" type="search" autocomplete="off" placeholder="Cerca nel sito" />
+          <input id="page-search" type="search" autocomplete="off" placeholder="Cerca nel sito" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
         </label>
+        <div class="search-results" id="search-results" role="listbox" aria-label="Risultati della ricerca" hidden></div>
 
         <nav class="page-nav" aria-label="Menu principale">
           <button type="button" data-page="home">Home</button>
