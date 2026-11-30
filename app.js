@@ -278,8 +278,6 @@ const tvArchiveMenu = document.querySelector('#tv-archive-menu');
 const tvArchiveGrid = document.querySelector('#tv-archive-grid');
 const soundtracksPanel = document.querySelector('#soundtracks-panel');
 const soundtracksLinks = document.querySelector('#soundtracks-links');
-const advertisingPanel = document.querySelector('#advertising-panel');
-const advertisingLinks = document.querySelector('#advertising-links');
 const studioPanel = document.querySelector('#studio-panel');
 const studioServices = document.querySelector('#studio-services');
 const studioContacts = document.querySelector('#studio-contacts');
@@ -362,8 +360,7 @@ function hotSpotsFor(slug) {
   if (slug === 'pubblicita') return [...menu,
     { href: 'https://www.myfaba.it/faba-starter-set-canta-con-zoey/', label: 'Apri FABA+ Canta con Zoey', x: 1.68, y: 32.2, w: 23.64, h: 36.0 },
     { href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view', label: 'Guarda lo spot Ceramol', x: 26.12, y: 32.2, w: 23.64, h: 36.0 },
-    { href: 'https://www.atr-aircraft.com/about-us/media-hub/video/', label: 'Apri il contenuto ATR', x: 50.57, y: 32.2, w: 23.64, h: 36.0 },
-    { action: 'madison', label: language === 'it' ? 'Scopri il sound logo di Madison Cinemas' : 'Discover the Madison Cinemas sound logo', x: 74.99, y: 32.2, w: 23.64, h: 36.0 }
+    { href: 'https://www.atr-aircraft.com/about-us/media-hub/video/', label: 'Apri il contenuto ATR', x: 50.57, y: 32.2, w: 23.64, h: 36.0 }
   ];
   if (slug === 'libri') return [...menu, { href: 'https://www.amazon.it/dp/B0DDL6G547', label: 'Acquista Twinkie su Amazon Kindle', x: 52.0, y: 63.5, w: 23.5, h: 7.8 }];
   if (slug === 'studio') return [...menu, { href: 'mailto:studio@emilianopalmieri.net?subject=Richiesta%20informazioni', label: language === 'it' ? 'Scrivi allo studio' : 'Write to the studio', x: 4.6, y: 85.8, w: 20.4, h: 7.0 }];
@@ -387,7 +384,6 @@ function renderHotspots(slug) {
     node.setAttribute('aria-label', label);
     node.addEventListener('click', () => {
       if (action === 'language') return toggleLanguage();
-      if (action === 'madison') { const card = advertisingLinks.querySelector('.madison-card'); if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.classList.add('search-hit'); window.setTimeout(() => card.classList.remove('search-hit'), 2400); } return; }
       if (href) return; // link vero: il browser apre direttamente la pagina
       return goTo(target);
     });
@@ -583,19 +579,6 @@ function renderSoundtracksPanel() {
   ]);
 }
 
-function renderAdvertisingPanel() {
-  advertisingPanel.querySelector('h2').textContent = 'FABA+ × Ceramol';
-  advertisingPanel.querySelector('.archive-panel-heading > p:not(.eyebrow)').textContent = language === 'it'
-    ? 'Una collaborazione in sinergia per lo spot: due canzoni originali, “Bagnetto” e “Cambio pannolino”, pensate per accompagnare la routine quotidiana.'
-    : 'A collaborative campaign for the spot: two original songs, “Bath time” and “Nappy change”, created to accompany the daily routine.';
-  renderLinkCards(advertisingLinks, [
-    { kicker: { it: 'FABA+ × CERAMOL', en: 'FABA+ × CERAMOL' }, title: { it: 'Bagnetto e Cambio pannolino', en: 'Bath time and Nappy change' }, text: { it: 'Le due canzoni originali scritte per la routine quotidiana dello spot in sinergia.', en: 'The two original songs written for the daily routine in the collaborative spot.' }, href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view' },
-    { kicker: { it: 'FABA+', en: 'FABA+' }, title: { it: 'Guarda lo spot', en: 'Watch the spot' }, text: { it: 'Apri il contenuto video FABA+ collegato alla campagna.', en: 'Open the FABA+ video content linked to the campaign.' }, href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view' },
-    { kicker: { it: 'CERAMOL', en: 'CERAMOL' }, title: { it: 'Scopri Ceramol', en: 'Discover Ceramol' }, text: { it: 'Brand partner della stessa campagna in sinergia.', en: 'Brand partner in the same collaborative campaign.' }, href: 'https://ceramol.it/' },
-    { className: 'madison-card', kicker: { it: 'MADISON CINEMAS · SOUND LOGO', en: 'MADISON CINEMAS · SOUND LOGO' }, title: { it: 'Il suono che apre ogni film', en: 'The sound that opens every film' }, text: { it: 'Su proposta del gruppo Madison e di Humus design agency, Emiliano Palmieri ha ricreato il sound logo che precede le proiezioni nelle sale Madison: pochi secondi di musica per dare voce al claim “Dove ogni storia è la tua.”', en: 'Commissioned by the Madison group and Humus design agency, Emiliano Palmieri recreated the sound logo that precedes every screening in Madison cinemas: a few seconds of music giving voice to the claim “Where every story is yours.”' } }
-  ]);
-}
-
 function renderStudioPanel() {
   studioPanel.querySelector('h2').textContent = language === 'it' ? 'Scrittura, produzione e registrazione.' : 'Writing, production and recording.';
   studioPanel.querySelector('.archive-panel-heading > p:not(.eyebrow)').textContent = language === 'it' ? 'Servizi dello studio e contatti diretti per progetti discografici, audiovisivi e live.' : 'Studio services and direct contacts for recording, audiovisual and live projects.';
@@ -666,7 +649,7 @@ function render() {
   const slug = currentSlug(); const page = pages[slug]; const isDetail = page.type === 'detail'; const isBio = page.type === 'bio'; const isInner = isDetail || isBio; const hidePreview = isInner || slug === 'tv';
   document.documentElement.lang = language; document.title = `${page[language]} — Emiliano Palmieri`;
   previewStage.hidden = hidePreview; caption.hidden = hidePreview || slug === 'home'; previewToolbar.hidden = isInner; detailView.hidden = !isInner; detailView.replaceChildren();
-  theatreArchive.hidden = slug !== 'teatro'; discographyLibrary.hidden = slug !== 'discografia'; tvArchive.hidden = slug !== 'tv'; soundtracksPanel.hidden = slug !== 'soundtracks'; advertisingPanel.hidden = slug !== 'pubblicita'; studioPanel.hidden = slug !== 'studio'; multimediaPanel.hidden = slug !== 'multimedia'; contactPanel.hidden = slug !== 'servizi';
+  theatreArchive.hidden = slug !== 'teatro'; discographyLibrary.hidden = slug !== 'discografia'; tvArchive.hidden = slug !== 'tv'; soundtracksPanel.hidden = slug !== 'soundtracks'; studioPanel.hidden = slug !== 'studio'; multimediaPanel.hidden = slug !== 'multimedia'; contactPanel.hidden = slug !== 'servizi';
   navButtons.forEach(button => { const active = button.dataset.page === slug || (isDetail && button.dataset.page === 'teatro') || (isBio && button.dataset.page === 'home'); button.setAttribute('aria-current', active ? 'page' : 'false'); button.textContent = pages[button.dataset.page][language]; });
   document.querySelectorAll('.eyebrow')[0].textContent = translations[language].preview;
   document.querySelector('.brand-note').innerHTML = translations[language].brandNote;
@@ -688,7 +671,6 @@ function render() {
     if (slug === 'discografia') renderDiscographyLibrary();
     if (slug === 'tv') renderTVArchive();
     if (slug === 'soundtracks') renderSoundtracksPanel();
-    if (slug === 'pubblicita') renderAdvertisingPanel();
     if (slug === 'studio') renderStudioPanel();
     if (slug === 'multimedia') renderMultimediaPanel();
     if (slug === 'servizi') renderContactPanel();
@@ -725,7 +707,7 @@ function buildSearchIndex() {
   mainPageSlugs.forEach(slug => hotSpotsFor(slug).forEach(spot => { if (spot.action || mainPageSlugs.includes(spot.target)) return; const title = cleanHotspotLabel(spot.label); if (title && !/^(il )?progetto$/i.test(title)) add(spot.target && pages[spot.target]?.type === 'detail' ? spot.target : slug, title, spot.label); }));
   const panels = [
     ['teatro', renderTheatreArchive, [theatreArchiveGrid]], ['discografia', renderDiscographyLibrary, [publicationGrid]], ['tv', renderTVArchive, [tvArchiveGrid]],
-    ['soundtracks', renderSoundtracksPanel, [soundtracksLinks]], ['pubblicita', renderAdvertisingPanel, [advertisingLinks]], ['studio', renderStudioPanel, [studioServices, studioContacts]],
+    ['soundtracks', renderSoundtracksPanel, [soundtracksLinks]], ['studio', renderStudioPanel, [studioServices, studioContacts]],
     ['multimedia', renderMultimediaPanel, [multimediaLinks]], ['servizi', renderContactPanel, [contactLinks]]
   ];
   panels.forEach(([slug, renderPanel, containers]) => {
