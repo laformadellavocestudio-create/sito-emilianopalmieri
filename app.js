@@ -12,16 +12,16 @@ new MutationObserver(records => records.forEach(record => {
 const mainPageSlugs = ['home', 'soundtracks', 'teatro', 'discografia', 'tv', 'pubblicita', 'libri', 'multimedia', 'studio'];
 
 const pages = {
-  home: { it: 'Home', en: 'Home', image: 'assets/home.png', width: 1672, height: 941, alt: 'Home del sito ufficiale di Emiliano Palmieri', caption: '' },
-  soundtracks: { it: 'Soundtracks', en: 'Soundtracks', image: 'assets/soundtracks.png', width: 1670, height: 942, alt: 'Pagina Soundtracks di Emiliano Palmieri', caption: 'Colonne sonore — cinema, serialità e produzioni audiovisive.' },
-  teatro: { it: 'Teatro', en: 'Theatre', image: 'assets/teatro.png', width: 1670, height: 941, alt: 'Pagina Teatro di Emiliano Palmieri', caption: 'Teatro — produzioni, spettacoli e partiture per la scena.' },
-  discografia: { it: 'Discografia', en: 'Discography', image: 'assets/discografia.png', width: 1670, height: 942, alt: 'Pagina Discografia di Emiliano Palmieri', caption: 'Discografia — pubblicazioni in evidenza con le label originali.' },
-  tv: { it: 'TV', en: 'TV', image: 'assets/tv.png', width: 1671, height: 941, alt: 'Pagina TV di Emiliano Palmieri', caption: 'TV — programmi, sigle, interventi e collegamenti video.' },
+  home: { it: 'Home', en: 'Home', image: 'assets/home.webp', width: 1672, height: 941, alt: 'Home del sito ufficiale di Emiliano Palmieri', caption: '' },
+  soundtracks: { it: 'Soundtracks', en: 'Soundtracks', image: 'assets/soundtracks.webp', width: 1670, height: 942, alt: 'Pagina Soundtracks di Emiliano Palmieri', caption: 'Colonne sonore — cinema, serialità e produzioni audiovisive.' },
+  teatro: { it: 'Teatro', en: 'Theatre', image: 'assets/teatro.webp', width: 1670, height: 941, alt: 'Pagina Teatro di Emiliano Palmieri', caption: 'Teatro — produzioni, spettacoli e partiture per la scena.' },
+  discografia: { it: 'Discografia', en: 'Discography', image: 'assets/discografia.webp', width: 1670, height: 942, alt: 'Pagina Discografia di Emiliano Palmieri', caption: 'Discografia — pubblicazioni in evidenza con le label originali.' },
+  tv: { it: 'TV', en: 'TV', image: 'assets/tv.webp', width: 1671, height: 941, alt: 'Pagina TV di Emiliano Palmieri', caption: 'TV — programmi, sigle, interventi e collegamenti video.' },
   pubblicita: { it: 'Brand', en: 'Brand', image: 'assets/brand.webp', width: 1671, height: 941, alt: 'Pagina Brand di Emiliano Palmieri: FABA+, Ceramol, ATR e Madison Cinemas', caption: 'Brand — campagne, spot e identità sonore.' },
-  libri: { it: 'Libri', en: 'Books', image: 'assets/libri-kindle-background.png', width: 1670, height: 941, alt: 'Pagina Libri di Emiliano Palmieri con Twinkie in edizione digitale', caption: 'Libri — Twinkie in edizione Kindle.' },
-  studio: { it: 'Studio e contatti', en: 'Studio & contact', image: 'assets/studio.png', width: 1672, height: 941, alt: 'Pagina Studio di Emiliano Palmieri', caption: 'La Forma della Voce Studio — servizi di produzione e contatti diretti.' },
-  multimedia: { it: 'Multimedia', en: 'Multimedia', image: 'assets/multimedia.png', width: 1670, height: 941, alt: 'Pagina Multimedia di Emiliano Palmieri', caption: 'Multimedia — progetti per bambini, FABA+ e contenuti interattivi.' },
-  servizi: { it: 'Servizi e contatti', en: 'Services & contact', image: 'assets/servizi.png', width: 1671, height: 941, alt: 'Pagina Servizi e contatti di Emiliano Palmieri', caption: 'Servizi e contatti — il punto di accesso diretto allo studio.' },
+  libri: { it: 'Libri', en: 'Books', image: 'assets/libri-kindle-background.webp', width: 1670, height: 941, alt: 'Pagina Libri di Emiliano Palmieri con Twinkie in edizione digitale', caption: 'Libri — Twinkie in edizione Kindle.' },
+  studio: { it: 'Studio e contatti', en: 'Studio & contact', image: 'assets/studio.webp', width: 1672, height: 941, alt: 'Pagina Studio di Emiliano Palmieri', caption: 'La Forma della Voce Studio — servizi di produzione e contatti diretti.' },
+  multimedia: { it: 'Multimedia', en: 'Multimedia', image: 'assets/multimedia.webp', width: 1670, height: 941, alt: 'Pagina Multimedia di Emiliano Palmieri', caption: 'Multimedia — progetti per bambini, FABA+ e contenuti interattivi.' },
+  servizi: { it: 'Servizi e contatti', en: 'Services & contact', image: 'assets/servizi.webp', width: 1671, height: 941, alt: 'Pagina Servizi e contatti di Emiliano Palmieri', caption: 'Servizi e contatti — il punto di accesso diretto allo studio.' },
   bio: { type: 'bio', it: 'Biografia', en: 'Biography' }
 };
 
@@ -92,7 +92,7 @@ const theatreProductions = {
     role: { it: 'Musica originale di Emiliano Palmieri', en: 'Original music by Emiliano Palmieri' },
     summary: { it: 'Balletto creato per Svetlana Zakharova e presentato al Teatro Bol’šoj di Mosca: una partitura elettronica e contemporanea per un immaginario classico e visionario.', en: 'A ballet created for Svetlana Zakharova and premiered at Moscow’s Bolshoi Theatre: an electronic, contemporary score for a visionary classical world.' },
     facts: [['Ruolo', 'Role', 'Musica originale', 'Original music'], ['Interprete', 'Performer', 'Svetlana Zakharova', 'Svetlana Zakharova'], ['Coreografie', 'Choreography', 'Francesco Ventriglia', 'Francesco Ventriglia'], ['Teatro', 'Theatre', 'Bol’šoj, Mosca', 'Bolshoi Theatre, Moscow']],
-    image: 'assets/zakharova-original.png', imageAlt: { it: 'Visual originale ispirato al balletto elettronico Zakharova Supergame', en: 'Original visual inspired by the electronic ballet Zakharova Supergame' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
+    image: 'assets/zakharova-original.webp', imageAlt: { it: 'Visual originale ispirato al balletto elettronico Zakharova Supergame', en: 'Original visual inspired by the electronic ballet Zakharova Supergame' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
     source: { it: 'Archivio del Gala del Teatro Bol’šoj', en: 'Bolshoi Theatre gala archive', href: 'https://bolshoitheatre.com/performance/bolshoi_Svetlana_Zakharova_Ballet_Gala/' },
     media: [['Video e materiali', 'Video and materials', 'Ricerca del balletto al Bol’šoj', 'Bolshoi ballet search', 'https://www.youtube.com/results?search_query=Zakharova+Supergame+Bolshoi+Emiliano+Palmieri']]
   },
@@ -102,7 +102,7 @@ const theatreProductions = {
     role: { it: 'Composizione di Emiliano Palmieri', en: 'Composition by Emiliano Palmieri' },
     summary: { it: 'Spettacolo creato per piccoli musicisti e ballerini, impegnati nella costruzione di una fiaba musicale in omaggio a Charlot, a cento anni dalla nascita del personaggio.', en: 'A work created for young musicians and dancers, who build a musical tale in homage to Charlot one hundred years after the character’s birth.' },
     facts: [['Ruolo', 'Role', 'Compositore', 'Composer'], ['Formato', 'Format', 'Concerto per orchestra / fiaba musicale', 'Orchestral concert / musical tale'], ['Festival', 'Festival', 'MITO SettembreMusica', 'MITO SettembreMusica'], ['Regia e coreografie', 'Direction and choreography', 'Francesco Ventriglia', 'Francesco Ventriglia']],
-    image: 'assets/charlot-original.png', imageAlt: { it: 'Visual originale per Buon compleanno Charlot', en: 'Original visual for Happy Birthday, Charlot' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
+    image: 'assets/charlot-original.webp', imageAlt: { it: 'Visual originale per Buon compleanno Charlot', en: 'Original visual for Happy Birthday, Charlot' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
     source: { it: 'Programma MITO SettembreMusica', en: 'MITO SettembreMusica programme', href: 'https://www.byterfly.eu/islandora/object/mitosmpg%3A2093/datastream/PDF/content/mitosmpg_2093.pdf' },
     media: [['Video e materiali', 'Video and materials', 'Ricerca dei materiali dello spettacolo', 'Search the production material', 'https://www.youtube.com/results?search_query=Buon+compleanno+Charlot+Emiliano+Palmieri']]
   },
@@ -112,7 +112,7 @@ const theatreProductions = {
     role: { it: 'Musica originale di Emiliano Palmieri', en: 'Original music by Emiliano Palmieri' },
     summary: { it: 'Normale, anche la follia vuole i suoi applausi: una creazione per i ballerini allievi dell’Accademia della Scala, presentata a Pergine Spettacolo Aperto in un ex ospedale psichiatrico.', en: 'Normale, even madness wants its applause: a work for dancers from the Accademia della Scala, staged at Pergine Spettacolo Aperto in a former psychiatric hospital.' },
     facts: [['Ruolo', 'Role', 'Musica originale', 'Original music'], ['Coreografie', 'Choreography', 'Francesco Ventriglia', 'Francesco Ventriglia'], ['Festival', 'Festival', 'Pergine Spettacolo Aperto', 'Pergine Spettacolo Aperto'], ['Interpreti', 'Performers', 'Allievi dell’Accademia della Scala', 'Accademia della Scala students']],
-    image: 'assets/normale-original.png', imageAlt: { it: 'Visual originale per Normale', en: 'Original visual for Normale' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
+    image: 'assets/normale-original.webp', imageAlt: { it: 'Visual originale per Normale', en: 'Original visual for Normale' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
     source: { it: 'Scheda dell’autore · MITO', en: 'Artist profile · MITO', href: 'https://www.mitosettembremusica.it/it/programma/artisti/palmieri-e.html' },
     media: [['Video e materiali', 'Video and materials', 'Ricerca dei materiali dello spettacolo', 'Search the production material', 'https://www.youtube.com/results?search_query=Normale+Emiliano+Palmieri']]
   },
@@ -122,7 +122,7 @@ const theatreProductions = {
     role: { it: 'Musica originale di Emiliano Palmieri', en: 'Original music by Emiliano Palmieri' },
     summary: { it: 'Progetto con ballerini del Teatro alla Scala presentato alla 52ª Biennale di Venezia Danza: una lettura poetica della sessualità e dell’amore delle persone con disabilità.', en: 'A project with Teatro alla Scala dancers presented at the 52nd Venice Dance Biennale: a poetic reflection on the sexuality and love of people with disabilities.' },
     facts: [['Ruolo', 'Role', 'Musica originale', 'Original music'], ['Festival', 'Festival', '52ª Biennale di Venezia Danza', '52nd Venice Dance Biennale'], ['Collaborazione', 'Collaboration', 'Ballerini del Teatro alla Scala', 'Teatro alla Scala dancers'], ['Anno', 'Year', '2007', '2007']],
-    image: 'assets/mare-original.png', imageAlt: { it: 'Visual originale per Il mare in catene', en: 'Original visual for The Sea in Chains' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
+    image: 'assets/mare-original.webp', imageAlt: { it: 'Visual originale per Il mare in catene', en: 'Original visual for The Sea in Chains' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
     source: { it: 'Scheda dell’autore · MITO', en: 'Artist profile · MITO', href: 'https://www.mitosettembremusica.it/it/programma/artisti/palmieri-e.html' },
     media: [['Video e materiali', 'Video and materials', 'Ricerca dei materiali dello spettacolo', 'Search the production material', 'https://www.youtube.com/results?search_query=Il+mare+in+catene+Emiliano+Palmieri']]
   },
@@ -132,7 +132,7 @@ const theatreProductions = {
     role: { it: 'Musica originale di Emiliano Palmieri', en: 'Original music by Emiliano Palmieri' },
     summary: { it: 'Passo a tre composto per l’evento di beneficenza organizzato da Emergency e interpretato da Luciana Savignano.', en: 'A pas de trois composed for a benefit event organised by Emergency and performed by Luciana Savignano.' },
     facts: [['Ruolo', 'Role', 'Musica originale', 'Original music'], ['Formato', 'Format', 'Passo a tre', 'Pas de trois'], ['Evento', 'Event', 'Gala di beneficenza Emergency', 'Emergency benefit gala'], ['Interprete', 'Performer', 'Luciana Savignano', 'Luciana Savignano']],
-    image: 'assets/africa-original.png', imageAlt: { it: 'Visual originale per A Step for Africa', en: 'Original visual for A Step for Africa' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
+    image: 'assets/africa-original.webp', imageAlt: { it: 'Visual originale per A Step for Africa', en: 'Original visual for A Step for Africa' }, imageCredit: { it: 'Visual originale per il sito', en: 'Original visual for this website' },
     source: { it: 'Scheda dell’autore · MITO', en: 'Artist profile · MITO', href: 'https://www.mitosettembremusica.it/it/programma/artisti/palmieri-e.html' },
     media: [['Video e materiali', 'Video and materials', 'Ricerca dei materiali dello spettacolo', 'Search the production material', 'https://www.youtube.com/results?search_query=A+Step+for+Africa+Emiliano+Palmieri+Emergency']]
   }
@@ -144,10 +144,10 @@ const appleSearch = (query) => `https://music.apple.com/it/search?term=${encodeU
 
 const theatreArchiveItems = [
   { slug: 'teatro-ragazzo', title: { it: 'Il ragazzo dalla maschera di ferro', en: 'The Boy in the Iron Mask' }, type: { it: 'MUSICAL', en: 'MUSICAL' }, description: { it: 'Liriche, video TG Rai e clip del musical.', en: 'Lyrics, Rai feature and musical clips.' }, image: 'https://i.ytimg.com/vi/C9ttplyIgJ8/hqdefault.jpg', alt: { it: 'Video di Fratello mio dal musical Il ragazzo dalla maschera di ferro', en: 'Fratello mio video from The Boy in the Iron Mask' } },
-  { slug: 'teatro-charlot', title: { it: 'Buon compleanno Charlot', en: 'Happy Birthday, Charlot' }, type: { it: 'CONCERTO ORCHESTRALE · MI.TO.', en: 'ORCHESTRAL CONCERT · MI.TO.' }, description: { it: 'Fiaba musicale per giovani musicisti e ballerini.', en: 'A musical tale for young musicians and dancers.' }, image: 'assets/charlot-original.png', alt: { it: 'Visual originale per Buon compleanno Charlot', en: 'Original visual for Happy Birthday, Charlot' } },
-  { slug: 'teatro-normale', title: { it: 'Normale', en: 'Normale' }, type: { it: 'DANZA CONTEMPORANEA · 2008', en: 'CONTEMPORARY DANCE · 2008' }, description: { it: 'Musica originale per Pergine Spettacolo Aperto.', en: 'Original music for Pergine Spettacolo Aperto.' }, image: 'assets/normale-original.png', alt: { it: 'Visual originale per Normale', en: 'Original visual for Normale' } },
-  { slug: 'teatro-mare', title: { it: 'Il mare in catene', en: 'The Sea in Chains' }, type: { it: 'BIENNALE DI VENEZIA · 2007', en: 'VENICE BIENNALE · 2007' }, description: { it: 'Musica originale per la 52ª Biennale di Venezia Danza.', en: 'Original music for the 52nd Venice Dance Biennale.' }, image: 'assets/mare-original.png', alt: { it: 'Visual originale per Il mare in catene', en: 'Original visual for The Sea in Chains' } },
-  { slug: 'teatro-africa', title: { it: 'A Step for Africa', en: 'A Step for Africa' }, type: { it: 'DANZA · EMERGENCY', en: 'DANCE · EMERGENCY' }, description: { it: 'Passo a tre per l’evento di beneficenza.', en: 'Pas de trois for the benefit event.' }, image: 'assets/africa-original.png', alt: { it: 'Visual originale per A Step for Africa', en: 'Original visual for A Step for Africa' } }
+  { slug: 'teatro-charlot', title: { it: 'Buon compleanno Charlot', en: 'Happy Birthday, Charlot' }, type: { it: 'CONCERTO ORCHESTRALE · MI.TO.', en: 'ORCHESTRAL CONCERT · MI.TO.' }, description: { it: 'Fiaba musicale per giovani musicisti e ballerini.', en: 'A musical tale for young musicians and dancers.' }, image: 'assets/charlot-original.webp', alt: { it: 'Visual originale per Buon compleanno Charlot', en: 'Original visual for Happy Birthday, Charlot' } },
+  { slug: 'teatro-normale', title: { it: 'Normale', en: 'Normale' }, type: { it: 'DANZA CONTEMPORANEA · 2008', en: 'CONTEMPORARY DANCE · 2008' }, description: { it: 'Musica originale per Pergine Spettacolo Aperto.', en: 'Original music for Pergine Spettacolo Aperto.' }, image: 'assets/normale-original.webp', alt: { it: 'Visual originale per Normale', en: 'Original visual for Normale' } },
+  { slug: 'teatro-mare', title: { it: 'Il mare in catene', en: 'The Sea in Chains' }, type: { it: 'BIENNALE DI VENEZIA · 2007', en: 'VENICE BIENNALE · 2007' }, description: { it: 'Musica originale per la 52ª Biennale di Venezia Danza.', en: 'Original music for the 52nd Venice Dance Biennale.' }, image: 'assets/mare-original.webp', alt: { it: 'Visual originale per Il mare in catene', en: 'Original visual for The Sea in Chains' } },
+  { slug: 'teatro-africa', title: { it: 'A Step for Africa', en: 'A Step for Africa' }, type: { it: 'DANZA · EMERGENCY', en: 'DANCE · EMERGENCY' }, description: { it: 'Passo a tre per l’evento di beneficenza.', en: 'Pas de trois for the benefit event.' }, image: 'assets/africa-original.webp', alt: { it: 'Visual originale per A Step for Africa', en: 'Original visual for A Step for Africa' } }
 ];
 
 const discographyItems = [
@@ -287,7 +287,21 @@ const contactPanel = document.querySelector('#contact-panel');
 const contactLinks = document.querySelector('#contact-links');
 let language = 'it';
 
-function currentSlug() { const slug = location.hash.replace(/^#\/?/, '').trim(); return pages[slug] ? slug : 'home'; }
+// ---- Indirizzi veri per ogni pagina (es. /teatro/kinky/): leggibili da Google e condivisibili ----
+const pathOverrides = { home: '/', pubblicita: '/brand/', servizi: '/contatti/', bio: '/biografia/' };
+function pathFor(slug) {
+  if (pathOverrides[slug]) return pathOverrides[slug];
+  if (pages[slug]?.type === 'detail') return `/teatro/${slug.replace(/^teatro-/, '')}/`;
+  if (pages[slug]?.type === 'news') return `/news/${slug.replace(/^news-/, '')}/`;
+  return `/${slug}/`;
+}
+function slugFromPath(pathname) {
+  const clean = `/${pathname.replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/');
+  return Object.keys(pages).find(slug => pathFor(slug) === clean) || null;
+}
+function hashSlug() { const slug = location.hash.replace(/^#\/?/, '').trim(); return pages[slug] ? slug : null; }
+function currentSlug() { return hashSlug() || slugFromPath(location.pathname) || 'home'; }
+function syncAddress() { const slug = hashSlug(); if (slug && history.replaceState) history.replaceState(null, '', pathFor(slug)); }
 function moveToPageStart() {
   window.requestAnimationFrame(() => {
     window.scrollTo({ top: 0, left: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -295,8 +309,8 @@ function moveToPageStart() {
 }
 function goTo(slug) {
   if (!pages[slug]) return;
-  if (currentSlug() !== slug) location.hash = `/${slug}`;
-  else { render(); moveToPageStart(); }
+  if (currentSlug() !== slug) history.pushState(null, '', pathFor(slug));
+  render(); moveToPageStart();
 }
 function escapeHTML(value) { return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[char]); }
 
@@ -377,6 +391,11 @@ function hotSpotsFor(slug) {
 
 function renderHotspots(slug) {
   hotspots.replaceChildren();
+  const stageText = document.querySelector('#stage-text');
+  if (stageText) {
+    const items = [...new Set(hotSpotsFor(slug).filter(spot => !spot.action).map(spot => spot.label))];
+    stageText.innerHTML = items.length ? `<h2>${escapeHTML(pages[slug][language])}</h2><p>${escapeHTML(pages[slug].alt || '')}</p><ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : '';
+  }
   hotSpotsFor(slug).forEach(({ target, href, action, label, x, y, w, h }) => {
     const node = href ? Object.assign(document.createElement('a'), { className: 'hotspot', href, target: '_blank', rel: 'noopener noreferrer' }) : template.content.firstElementChild.cloneNode(true);
     Object.assign(node.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
@@ -458,7 +477,7 @@ function renderPageOverlays(slug) {
     ereader.target = '_blank';
     ereader.rel = 'noreferrer';
     ereader.setAttribute('aria-label', language === 'it' ? 'Apri Twinkie in edizione Kindle su Amazon' : 'Open Twinkie Kindle edition on Amazon');
-    ereader.innerHTML = `<span class="twinkie-ereader-brand">AMAZON KINDLE</span><span class="twinkie-ereader-screen"><img src="assets/twinkie-official.jpg" alt="${language === 'it' ? 'Label originale di Twinkie – Un viaggio straordinario' : 'Original label for Twinkie – An extraordinary journey'}"></span><small>${language === 'it' ? 'EDIZIONE DIGITALE · APRI SU AMAZON ↗' : 'DIGITAL EDITION · OPEN ON AMAZON ↗'}</small>`;
+    ereader.innerHTML = `<span class="twinkie-ereader-brand">AMAZON KINDLE</span><span class="twinkie-ereader-screen"><img src="assets/twinkie-official.webp" alt="${language === 'it' ? 'Label originale di Twinkie – Un viaggio straordinario' : 'Original label for Twinkie – An extraordinary journey'}"></span><small>${language === 'it' ? 'EDIZIONE DIGITALE · APRI SU AMAZON ↗' : 'DIGITAL EDITION · OPEN ON AMAZON ↗'}</small>`;
     const description = document.createElement('section');
     description.className = 'twinkie-description';
     description.innerHTML = `<p>${language === 'it'
@@ -476,7 +495,7 @@ function renderPageOverlays(slug) {
     card.href = 'https://www.youtube.com/watch?v=31Px33o0dFA';
     card.target = '_blank';
     card.rel = 'noreferrer';
-    card.innerHTML = `<span class="soundtrack-horizontal-art"><img src="assets/la-moglie-del-custode-horizontal.jpg" alt="${language === 'it' ? 'Locandina orizzontale ufficiale di La moglie del custode' : 'Official horizontal poster for The Caretaker’s Wife'}"></span><span class="soundtrack-horizontal-copy"><strong>La moglie del custode</strong><em>${language === 'it' ? 'MUSICHE DI EMILIANO PALMIERI' : 'MUSIC BY EMILIANO PALMIERI'}</em></span><i class="soundtrack-poster-caption">${language === 'it' ? 'GUARDA IL VIDEO ↗' : 'WATCH THE VIDEO ↗'}</i>`;
+    card.innerHTML = `<span class="soundtrack-horizontal-art"><img src="assets/la-moglie-del-custode-horizontal.webp" alt="${language === 'it' ? 'Locandina orizzontale ufficiale di La moglie del custode' : 'Official horizontal poster for The Caretaker’s Wife'}"></span><span class="soundtrack-horizontal-copy"><strong>La moglie del custode</strong><em>${language === 'it' ? 'MUSICHE DI EMILIANO PALMIERI' : 'MUSIC BY EMILIANO PALMIERI'}</em></span><i class="soundtrack-poster-caption">${language === 'it' ? 'GUARDA IL VIDEO ↗' : 'WATCH THE VIDEO ↗'}</i>`;
     pageOverlays.append(trailer, card);
   }
   if (pages[slug]?.image) {
@@ -720,7 +739,7 @@ function render() {
   } else {
     title.textContent = page[language]; kicker.textContent = translations[language].page;
     if (!hidePreview) {
-      image.src = page.image; image.width = page.width; image.height = page.height; image.alt = page.alt; caption.textContent = page.caption; resolutionNote.textContent = `${translations[language].original} ${page.width} px`; renderHotspots(slug);
+      image.src = page.image; image.width = page.width; image.height = page.height; image.alt = page.alt; caption.textContent = page.caption; resolutionNote.textContent = ''; resolutionNote.hidden = true; renderHotspots(slug);
     } else {
       hotspots.replaceChildren();
       resolutionNote.textContent = language === 'it' ? 'Archivio dei contenuti pubblicati' : 'Published-content archive';
@@ -739,7 +758,18 @@ function render() {
 }
 
 navButtons.forEach(button => button.addEventListener('click', () => goTo(button.dataset.page)));
-window.addEventListener('hashchange', () => { render(); moveToPageStart(); });
+window.addEventListener('hashchange', () => { if (!hashSlug()) return; syncAddress(); render(); moveToPageStart(); });
+window.addEventListener('popstate', () => { render(); moveToPageStart(); });
+// i link interni scritti come "#/pagina" diventano navigazioni sugli indirizzi veri; le ancore "#id" scorrono nella pagina
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+  const href = link.getAttribute('href');
+  if (href.startsWith('#/')) { const slug = href.slice(2); if (pages[slug]) { event.preventDefault(); goTo(slug); } return; }
+  const target = href.length > 1 && document.getElementById(href.slice(1));
+  if (target) { event.preventDefault(); target.scrollIntoView(); target.focus?.({ preventScroll: true }); }
+});
+syncAddress();
 function toggleLanguage() { language = language === 'it' ? 'en' : 'it'; render(); }
 desktopLanguage.addEventListener('click', toggleLanguage); mobileLanguage.addEventListener('click', toggleLanguage);
 menuToggle.addEventListener('click', () => {
