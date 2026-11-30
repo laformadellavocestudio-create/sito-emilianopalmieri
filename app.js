@@ -460,16 +460,12 @@ function renderPageOverlays(slug) {
     ereader.rel = 'noreferrer';
     ereader.setAttribute('aria-label', language === 'it' ? 'Apri Twinkie in edizione Kindle su Amazon' : 'Open Twinkie Kindle edition on Amazon');
     ereader.innerHTML = `<span class="twinkie-ereader-brand">AMAZON KINDLE</span><span class="twinkie-ereader-screen"><img src="assets/twinkie-official.jpg" alt="${language === 'it' ? 'Label originale di Twinkie – Un viaggio straordinario' : 'Original label for Twinkie – An extraordinary journey'}"></span><small>${language === 'it' ? 'EDIZIONE DIGITALE · APRI SU AMAZON ↗' : 'DIGITAL EDITION · OPEN ON AMAZON ↗'}</small>`;
-    const audiobook = document.createElement('div');
-    audiobook.className = 'twinkie-audiobook-soon';
-    audiobook.setAttribute('aria-label', language === 'it' ? 'Audiolibro in arrivo' : 'Audiobook coming soon');
-    audiobook.innerHTML = `<small>${language === 'it' ? 'AUDIO LIBRO' : 'AUDIOBOOK'}</small><strong>${language === 'it' ? 'In arrivo' : 'Coming soon'}</strong>`;
     const description = document.createElement('section');
     description.className = 'twinkie-description';
     description.innerHTML = `<p>${language === 'it'
       ? '“Twinkie, un viaggio straordinario” è una celebrazione della gentilezza, dell’amore e della fantasia, valori che illuminano la nostra vita e ci danno la forza di affrontare le avversità. Un racconto toccante che vi ricorderà quanto sia importante continuare a sognare e a diffondere gioia nel mondo.'
-      : '“Twinkie, an extraordinary journey” celebrates kindness, love and imagination: values that light up our lives and give us the strength to face adversity. A moving story that reminds us how important it is to keep dreaming and spread joy in the world.'}</p><a href="https://www.amazon.it/dp/B0DDL6G547" target="_blank" rel="noreferrer">${language === 'it' ? 'Acquista su Kindle' : 'Buy on Kindle'} <i aria-hidden="true">↗</i></a>`;
-    pageOverlays.append(ereader, description, audiobook);
+      : '“Twinkie, an extraordinary journey” celebrates kindness, love and imagination: values that light up our lives and give us the strength to face adversity. A moving story that reminds us how important it is to keep dreaming and spread joy in the world.'}</p><div class="twinkie-actions"><a href="https://www.amazon.it/dp/B0DDL6G547" target="_blank" rel="noreferrer">${language === 'it' ? 'Acquista su Kindle' : 'Buy on Kindle'} <i aria-hidden="true">↗</i></a><div class="twinkie-audiobook-soon" aria-label="${language === 'it' ? 'Audiolibro in arrivo' : 'Audiobook coming soon'}"><small>${language === 'it' ? 'AUDIOLIBRO' : 'AUDIOBOOK'}</small><strong>${language === 'it' ? 'In arrivo' : 'Coming soon'}</strong></div></div>`;
+    pageOverlays.append(ereader, description);
   }
   if (slug === 'soundtracks') {
     const trailer = document.createElement('div');
