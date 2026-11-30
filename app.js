@@ -361,7 +361,7 @@ function hotSpotsFor(slug) {
   ];
   if (slug === 'pubblicita') return [...menu,
     { href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view', label: 'Guarda lo spot FABA+', x: 1.68, y: 32.2, w: 23.64, h: 36.0 },
-    { href: 'https://ceramol.it/', label: 'Apri Ceramol', x: 26.12, y: 32.2, w: 23.64, h: 36.0 },
+    { href: 'https://drive.google.com/file/d/1QXm6DvadB8e7iMVfEEuNL2EnCX-iDR2V/view', label: 'Guarda lo spot Ceramol', x: 26.12, y: 32.2, w: 23.64, h: 36.0 },
     { href: 'https://www.atr-aircraft.com/about-us/media-hub/video/', label: 'Apri il contenuto ATR', x: 50.57, y: 32.2, w: 23.64, h: 36.0 },
     { action: 'madison', label: language === 'it' ? 'Scopri il sound logo di Madison Cinemas' : 'Discover the Madison Cinemas sound logo', x: 74.99, y: 32.2, w: 23.64, h: 36.0 }
   ];
