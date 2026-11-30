@@ -672,7 +672,7 @@ function renderBio() {
 
 function detailVisual(detail) {
   if (detail.image) return `<figure class="detail-visual detail-visual--image"><img src="${escapeHTML(detail.image)}" alt="${escapeHTML(detail.imageAlt[language])}" loading="eager"><figcaption>${escapeHTML(detail.imageCredit[language])}</figcaption></figure>`;
-  return `<figure class="detail-visual detail-visual--crop detail-visual--${escapeHTML(detail.crop)}"><figcaption>${language === 'it' ? 'Visual della sezione Teatro' : 'Theatre-section visual'}</figcaption></figure>`;
+  return `<figure class="detail-visual detail-visual--image detail-visual--card"><img src="assets/teatro-card-${escapeHTML(detail.crop)}.webp" alt="${escapeHTML(detail.title?.[language] || '')}" width="741" height="675" loading="eager"><figcaption>${language === 'it' ? 'Visual della sezione Teatro' : 'Theatre-section visual'}</figcaption></figure>`;
 }
 
 function renderDetail(detail) {
