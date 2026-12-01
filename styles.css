@@ -1086,7 +1086,11 @@ button { cursor: pointer; }
 .bio-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: clamp(2.4rem, 5vw, 4.5rem); }
 .bio-columns p { margin: 0; color: #d9d0c4; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; line-height: 1.7; }
 .bio-timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 1rem; background: rgba(223,169,70,.36); }
-.bio-timeline article { min-height: 9rem; padding: 1.15rem; background: #151310; }
+.bio-timeline article, .bio-timeline__link { min-height: 9rem; padding: 1.15rem; background: #151310; }
+.bio-timeline__link { display: block; text-decoration: none; transition: background .18s ease; }
+.bio-timeline__link i { color: var(--gold-soft); font-style: normal; font-size: .85em; }
+.bio-timeline__link:hover, .bio-timeline__link:focus-visible { background: #221b13; outline: none; }
+.bio-timeline__link:focus-visible { box-shadow: inset 0 0 0 2px var(--gold-soft); }
 .bio-timeline span { color: var(--gold-soft); font-size: .68rem; font-weight: 700; letter-spacing: .14em; }
 .bio-timeline strong { display: block; margin-top: .7rem; color: var(--paper); font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-weight: 500; line-height: 1.05; }
 .bio-timeline p { margin: .45rem 0 0; color: #cfc4b4; font-family: Georgia, 'Times New Roman', serif; font-size: .8rem; line-height: 1.38; }
