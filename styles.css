@@ -1094,6 +1094,9 @@ button { cursor: pointer; }
 .bio-timeline span { color: var(--gold-soft); font-size: .68rem; font-weight: 700; letter-spacing: .14em; }
 .bio-timeline strong { display: block; margin-top: .7rem; color: var(--paper); font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-weight: 500; line-height: 1.05; }
 .bio-timeline p { margin: .45rem 0 0; color: #cfc4b4; font-family: Georgia, 'Times New Roman', serif; font-size: .8rem; line-height: 1.38; }
+.bio-timeline__locked { position: relative; overflow: hidden; }
+.bio-timeline__locked > div { filter: blur(7px); opacity: .55; user-select: none; pointer-events: none; }
+.bio-timeline__locked em { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; color: var(--gold-soft); font-family: Georgia, 'Times New Roman', serif; font-size: .95rem; font-style: italic; letter-spacing: .04em; text-align: center; background: radial-gradient(circle, rgba(21,19,16,.55), rgba(21,19,16,0) 75%); }
 .bio-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .bio-actions .detail-source { margin: 0; }
 
