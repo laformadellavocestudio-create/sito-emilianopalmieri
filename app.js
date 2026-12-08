@@ -151,7 +151,7 @@ const theatreArchiveItems = [
 ];
 
 const discographyItems = [
-  { title: 'Christmas Spirit Everywhere', artist: 'Garryson Rochelle e Giulia Luzi', platform: 'YouTube', href: 'https://youtu.be/FXW86wF_VSw' },
+  { title: 'Christmas Spirit Everywhere', artist: 'Garryson Rochelle e Giulia Luzi', platform: 'Spotify', href: 'https://open.spotify.com/intl-it/album/49RwdG8h6j0xAFoY79crTA' },
   { title: 'Prescindere da te', artist: 'Giulia Luzi', platform: 'Apple Music', href: appleSearch('Prescindere da te Giulia Luzi') },
   { title: 'Nina è brava', artist: 'La Zero', platform: 'Apple Music', href: appleSearch('Nina è brava La Zero') },
   { title: 'Ci si innamora', artist: 'Desirè Capaldo', platform: 'Spotify', href: 'https://open.spotify.com/intl-it/album/6bH509DsOnR13KCawRp3El' },
@@ -696,7 +696,7 @@ const newsItems = [
       it: ['“Christmas Spirit Everywhere” è il duetto natalizio che unisce le voci di Garryson Rochelle e Giulia Luzi. Emiliano Palmieri firma il brano come coautore e ne cura la produzione.', 'Per Emiliano Palmieri è un nuovo capitolo della collaborazione con Giulia Luzi, attrice e cantante romana, interprete di brani presenti nella sua discografia come “Prescindere da te”, “Cullami” e “Je T’aime”, sigla della fiction Rai “Un medico in famiglia”.'],
       en: ['“Christmas Spirit Everywhere” is the Christmas duet that brings together the voices of Garryson Rochelle and Giulia Luzi. Emiliano Palmieri co-wrote the song and produced it.', 'For Emiliano Palmieri it is a new chapter in his collaboration with Giulia Luzi, the Roman actress and singer who performs songs from his discography such as “Prescindere da te”, “Cullami” and “Je T’aime”, the theme song of the Rai TV series “Un medico in famiglia”.']
     },
-    more: [['Spotify', 'https://open.spotify.com/search/Christmas%20Spirit%20Everywhere%20Giulia%20Luzi'], ['Apple Music', 'https://music.apple.com/it/search?term=Christmas%20Spirit%20Everywhere%20Giulia%20Luzi']]
+    more: [['Spotify', 'https://open.spotify.com/intl-it/album/49RwdG8h6j0xAFoY79crTA'], ['Apple Music', 'https://music.apple.com/it/search?term=Christmas%20Spirit%20Everywhere%20Giulia%20Luzi']]
   }
 ];
 newsItems.forEach(item => { if (item.page) pages[item.page] = { type: 'news', it: item.title.it, en: item.title.en, news: item }; });
