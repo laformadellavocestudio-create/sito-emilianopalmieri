@@ -151,6 +151,7 @@ const theatreArchiveItems = [
 ];
 
 const discographyItems = [
+  { title: 'Christmas Spirit Everywhere', artist: 'Garryson Rochelle e Giulia Luzi', platform: 'YouTube', href: 'https://youtu.be/FXW86wF_VSw' },
   { title: 'Prescindere da te', artist: 'Giulia Luzi', platform: 'Apple Music', href: appleSearch('Prescindere da te Giulia Luzi') },
   { title: 'Nina è brava', artist: 'La Zero', platform: 'Apple Music', href: appleSearch('Nina è brava La Zero') },
   { title: 'Ci si innamora', artist: 'Desirè Capaldo', platform: 'Spotify', href: 'https://open.spotify.com/intl-it/album/6bH509DsOnR13KCawRp3El' },
