@@ -644,7 +644,7 @@ function renderContactPanel() {
 
 function renderNews(item) {
   const credits = item.credits.map(([itLabel, enLabel, itValue, enValue]) => `<div><dt>${escapeHTML(language === 'it' ? itLabel : enLabel)}</dt><dd>${escapeHTML(language === 'it' ? itValue : enValue)}</dd></div>`).join('');
-  const more = item.more.map(([label, href]) => `<a class="detail-media-card" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer"><span>${language === 'it' ? 'Cerca su' : 'Search on'}</span><strong>${escapeHTML(label)}</strong><i aria-hidden="true">↗</i></a>`).join('');
+  const more = item.more.map(([label, href]) => `<a class="detail-media-card" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer"><span>${/search/.test(href) ? (language === 'it' ? 'Cerca su' : 'Search on') : (language === 'it' ? 'Ascolta su' : 'Listen on')}</span><strong>${escapeHTML(label)}</strong><i aria-hidden="true">↗</i></a>`).join('');
   detailView.innerHTML = `<div class="detail-global-menu"></div><div class="detail-inner news-inner"><button class="detail-back" type="button" data-go="home">← ${language === 'it' ? 'Torna alla Home' : 'Back to Home'}</button>
     <header class="news-hero"><p class="eyebrow">${escapeHTML(item.eyebrow[language])}</p><h1>${escapeHTML(item.title[language])}</h1><p>${escapeHTML(item.text[language])}</p></header>
     <div class="news-player"><iframe src="https://www.youtube-nocookie.com/embed/${escapeHTML(item.youtubeId)}" title="${escapeHTML(item.title[language])} — YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
