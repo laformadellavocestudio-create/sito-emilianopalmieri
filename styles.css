@@ -361,6 +361,7 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: space-between;
   gap: clamp(.15rem, .45vw, .48rem);
+  padding-right: clamp(.4rem, 1.6vw, 1.6rem);
 }
 .site-home-menu__links a {
   flex: 0 0 auto;
@@ -368,8 +369,8 @@ button { cursor: pointer; }
   color: #eee9e0;
   border-bottom: 2px solid transparent;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(.27rem, .65vw, .7rem);
-  letter-spacing: .025em;
+  font-size: clamp(.3rem, .8vw, .86rem);
+  letter-spacing: .05em;
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
@@ -422,7 +423,7 @@ button { cursor: pointer; }
 }
 .site-home-menu--archive .site-home-menu__brand { flex-basis: auto; font-size: .67rem; }
 .site-home-menu--archive .site-home-menu__links { justify-content: space-between; gap: .22rem; overflow: hidden; }
-.site-home-menu--archive .site-home-menu__links a { padding: .22rem 0; font-size: .56rem; }
+.site-home-menu--archive .site-home-menu__links a { padding: .22rem 0; font-size: clamp(.56rem, .62vw, .74rem); }
 .site-home-menu--archive .site-home-menu__links a + a::before { margin-right: .31rem; color: var(--gold); content: '·'; }
 .site-home-menu--archive .site-home-menu__socials { gap: .32rem; padding-left: .42rem; }
 .site-home-menu--archive .site-home-menu__socials a { font-size: .6rem; }
