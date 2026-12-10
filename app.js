@@ -210,6 +210,7 @@ const discographyItems = [
 ];
 
 const tvArchiveItems = [
+  { label: 'CHRISTMAS SPIRIT EVERYWHERE', labelClass: 'christmas', title: 'Christmas Spirit Everywhere', text: { it: 'Giulia Luzi & Garryson Rochelle · videoclip ufficiale', en: 'Giulia Luzi & Garryson Rochelle · official video' }, href: 'https://www.youtube.com/watch?v=lUkIdNA8eIE', image: 'https://i.ytimg.com/vi/lUkIdNA8eIE/hqdefault.jpg', alt: 'Videoclip ufficiale di Christmas Spirit Everywhere' },
   { label: 'I CESARONI', labelClass: 'cesaroni', title: 'Due anelli', text: { it: 'Niccolò Centioni · videoclip', en: 'Niccolò Centioni · video clip' }, href: 'https://drive.google.com/file/d/1qV5ZU54D3541xr95Trxdd4ef7AAaLHbF/view', image: 'https://files.supersite.aruba.it/media/14216_27efcc6cebf72e311f65109a4128c3509ea81bc5.jpeg/v1/w_0,h_172,dpr_2/27efcc6cebf72e311f65109a4128c3509ea81bc5.webp', alt: 'Label originale di I Cesaroni per Due anelli' },
   { label: 'UN MEDICO IN FAMIGLIA', labelClass: 'medico', title: 'Je t’aime', text: { it: 'Sigla TV · cast', en: 'TV theme · cast' }, href: 'https://www.youtube.com/watch?v=_Zger3XEQCk', image: 'https://files.supersite.aruba.it/media/14216_168ab86fdde199b49b4f63ada870819201dc34f9.jpeg/v1/w_0,h_172,dpr_2/168ab86fdde199b49b4f63ada870819201dc34f9.webp', alt: 'Label originale di Un medico in famiglia per Je t’aime' },
   { label: 'THE VOICE OF ITALY', labelClass: 'voice', title: 'Déjà vu', text: { it: 'Manuel Foresta', en: 'Manuel Foresta' }, href: 'https://www.youtube.com/watch?v=KsU46JmuwKQ', image: 'https://files.supersite.aruba.it/media/14216_54ae6982137f665ff846e56071166530f06b75b8.jpeg/v1/w_0,h_172,dpr_2/54ae6982137f665ff846e56071166530f06b75b8.webp', alt: 'Label originale di The Voice of Italy per Déjà vu' },
@@ -649,8 +650,9 @@ function renderNews(item) {
     <header class="news-hero"><p class="eyebrow">${escapeHTML(item.eyebrow[language])}</p><h1>${escapeHTML(item.title[language])}</h1><p>${escapeHTML(item.text[language])}</p></header>
     <div class="news-player"><iframe src="https://www.youtube-nocookie.com/embed/${escapeHTML(item.youtubeId)}" title="${escapeHTML(item.title[language])} — YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <div class="news-body">${item.body[language].map(paragraph => `<p>${escapeHTML(paragraph)}</p>`).join('')}</div>
+    ${item.clipId ? `<section class="news-clip"><p class="eyebrow">${language === 'it' ? 'VIDEOCLIP UFFICIALE' : 'OFFICIAL VIDEO'}</p><div class="news-player"><iframe src="https://www.youtube-nocookie.com/embed/${escapeHTML(item.clipId)}" title="${escapeHTML(item.title[language])} — ${language === 'it' ? 'videoclip ufficiale' : 'official video'}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></section>` : ''}
     <dl class="detail-facts news-credits">${credits}</dl>
-    <div class="news-actions"><a class="news-alert__link news-alert__link--primary" href="${escapeHTML(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.listen[language])} <i aria-hidden="true">↗</i></a></div>
+    <div class="news-actions"><a class="news-alert__link news-alert__link--primary" href="${escapeHTML(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.listen[language])} <i aria-hidden="true">↗</i></a>${item.clipHref ? `<a class="news-alert__link" href="${escapeHTML(item.clipHref)}" target="_blank" rel="noopener noreferrer">${language === 'it' ? 'Guarda il videoclip' : 'Watch the video'} <i aria-hidden="true">↗</i></a>` : ''}</div>
     <div class="detail-media-grid news-more">${more}</div></div>`;
   detailView.querySelector('.detail-global-menu').append(createHomeStyleMenu('home', true));
   detailView.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => goTo(button.dataset.go)));
@@ -689,7 +691,7 @@ const newsItems = [
     title: { it: 'Christmas Spirit Everywhere', en: 'Christmas Spirit Everywhere' },
     text: { it: 'Il duetto natalizio di Garryson Rochelle e Giulia Luzi. Emiliano Palmieri è coautore del brano e produttore.', en: 'The Christmas duet by Garryson Rochelle and Giulia Luzi. Emiliano Palmieri is co-writer and producer of the song.' },
     action: { it: 'Leggi la notizia', en: 'Read the news' }, page: 'news-christmas-spirit',
-    listen: { it: 'Ascolta su YouTube', en: 'Listen on YouTube' }, href: 'https://youtu.be/FXW86wF_VSw', youtubeId: 'FXW86wF_VSw',
+    listen: { it: 'Ascolta su YouTube', en: 'Listen on YouTube' }, href: 'https://youtu.be/FXW86wF_VSw', youtubeId: 'FXW86wF_VSw', clipId: 'lUkIdNA8eIE', clipHref: 'https://www.youtube.com/watch?v=lUkIdNA8eIE',
     eyebrow: { it: 'NOVITÀ · NATALE 2026', en: 'NEWS · CHRISTMAS 2026' },
     credits: [['Interpreti', 'Performers', 'Garryson Rochelle e Giulia Luzi', 'Garryson Rochelle and Giulia Luzi'], ['Coautore', 'Co-writer', 'Emiliano Palmieri', 'Emiliano Palmieri'], ['Produzione', 'Producer', 'Emiliano Palmieri', 'Emiliano Palmieri'], ['Genere', 'Genre', 'Brano natalizio · duetto', 'Christmas song · duet']],
     body: {
