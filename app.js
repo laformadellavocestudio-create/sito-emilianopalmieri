@@ -210,7 +210,7 @@ const discographyItems = [
 ];
 
 const tvArchiveItems = [
-  { label: 'LA PORTA MAGICA', labelClass: 'magica', title: 'La porta magica', text: { it: 'Rai 2 · 13 dicembre 2026 · Christmas Spirit Everywhere', en: 'Rai 2 · 13 December 2026 · Christmas Spirit Everywhere' }, href: 'https://drive.google.com/file/d/1efeojxqhmTINUIzjIq5NkWuBKEtehLYZ/view', image: 'assets/tv-la-porta-magica.webp', alt: 'La porta magica, Rai 2' },
+  { label: '', labelClass: 'magica', title: 'La porta magica', text: { it: 'Rai 2 · 14 dicembre 2026 · Christmas Spirit Everywhere', en: 'Rai 2 · 14 December 2026 · Christmas Spirit Everywhere' }, href: 'https://drive.google.com/file/d/1efeojxqhmTINUIzjIq5NkWuBKEtehLYZ/view', image: 'assets/tv-la-porta-magica.webp', alt: 'La porta magica, Rai 2' },
   { label: 'CHRISTMAS SPIRIT EVERYWHERE', labelClass: 'christmas', title: 'Christmas Spirit Everywhere', text: { it: 'Giulia Luzi & Garryson Rochelle · videoclip ufficiale', en: 'Giulia Luzi & Garryson Rochelle · official video' }, href: 'https://www.youtube.com/watch?v=lUkIdNA8eIE', image: 'https://i.ytimg.com/vi/lUkIdNA8eIE/hqdefault.jpg', alt: 'Videoclip ufficiale di Christmas Spirit Everywhere' },
   { label: 'I CESARONI', labelClass: 'cesaroni', title: 'Due anelli', text: { it: 'Niccolò Centioni · videoclip', en: 'Niccolò Centioni · video clip' }, href: 'https://drive.google.com/file/d/1qV5ZU54D3541xr95Trxdd4ef7AAaLHbF/view', image: 'https://files.supersite.aruba.it/media/14216_27efcc6cebf72e311f65109a4128c3509ea81bc5.jpeg/v1/w_0,h_172,dpr_2/27efcc6cebf72e311f65109a4128c3509ea81bc5.webp', alt: 'Label originale di I Cesaroni per Due anelli' },
   { label: 'UN MEDICO IN FAMIGLIA', labelClass: 'medico', title: 'Je t’aime', text: { it: 'Sigla TV · cast', en: 'TV theme · cast' }, href: 'https://www.youtube.com/watch?v=_Zger3XEQCk', image: 'https://files.supersite.aruba.it/media/14216_168ab86fdde199b49b4f63ada870819201dc34f9.jpeg/v1/w_0,h_172,dpr_2/168ab86fdde199b49b4f63ada870819201dc34f9.webp', alt: 'Label originale di Un medico in famiglia per Je t’aime' },
@@ -438,7 +438,7 @@ function renderTVArchive() {
   tvArchiveMenu.replaceChildren(createHomeStyleMenu('tv', true));
   tvArchive.querySelector('h2').textContent = titleText;
   tvArchive.querySelector('.archive-panel-heading > p:not(.eyebrow)').textContent = copyText;
-  tvArchiveGrid.innerHTML = tvArchiveItems.map(item => `<a class="tv-archive-card" href="${escapeHTML(item.href)}" target="_blank" rel="noreferrer"><span class="tv-media-frame"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" loading="lazy"></span><span class="program-label ${escapeHTML(item.labelClass)}">${escapeHTML(item.label)}</span><strong>${escapeHTML(item.title)}</strong><em>${escapeHTML(item.text[language])}</em><i aria-hidden="true">↗</i></a>`).join('');
+  tvArchiveGrid.innerHTML = tvArchiveItems.map(item => `<a class="tv-archive-card" href="${escapeHTML(item.href)}" target="_blank" rel="noreferrer"><span class="tv-media-frame"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" loading="lazy"></span>${item.label ? `<span class="program-label ${escapeHTML(item.labelClass)}">${escapeHTML(item.label)}</span>` : ''}<strong>${escapeHTML(item.title)}</strong><em>${escapeHTML(item.text[language])}</em><i aria-hidden="true">↗</i></a>`).join('');
 }
 
 function renderPageOverlays(slug) {
