@@ -1026,6 +1026,7 @@ button { cursor: pointer; }
 .program-label.cesaroni { color: #17120b; background: #de9a35; }
 .program-label.magica { color: #1c1306; background: linear-gradient(90deg, #f3cf72, #d99a3a); }
 .program-label.christmas { color: #f6dc9a; background: linear-gradient(90deg, #7a1414, #4a0b0b); }
+.program-label.verissimo { color: #fff; background: linear-gradient(90deg, #c8102e, #7d0a1d); }
 .program-label.stilton { color: #1a1205; background: linear-gradient(90deg, #f7d23e, #e8a317); }
 .program-label.voice { color: #fff; background: #d53135; }
 .program-label.winx { color: #fff; background: linear-gradient(90deg, #d34c88, #7e65d2); }
