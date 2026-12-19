@@ -371,7 +371,8 @@ function hotSpotsFor(slug) {
     { href: 'https://youtu.be/VR0i6lthTDM?si=WzqBpWhC0GJ_oVyb', label: 'Guarda il trailer Winx', x: 57.7, y: 52.4, w: 20.1, h: 6.4 },
     { href: 'https://drive.google.com/file/d/1nGBwzDdYE5QhmimTLp0ct4mBtrRbcYPK/view?usp=sharing', label: 'Apri Gormiti The New Era', x: 1.8, y: 67.1, w: 23.6, h: 26.0 },
     { href: 'https://www.youtube.com/watch?v=Zjt09g9UK28', label: 'Guarda American Assassin', x: 26.2, y: 67.1, w: 23.6, h: 26.0 },
-    { href: 'https://www.youtube.com/watch?v=p_CigYMjfUA', label: 'Guarda Silent Land', x: 50.7, y: 67.1, w: 23.5, h: 26.0 }
+    { href: 'https://www.youtube.com/watch?v=p_CigYMjfUA', label: 'Guarda Silent Land', x: 50.7, y: 67.1, w: 23.5, h: 26.0 },
+    { href: 'https://www.youtube.com/watch?v=vSF28JvekCI', label: 'Guarda Geronimo Stilton — Natale stratopico', x: 75.0, y: 67.2, w: 23.3, h: 25.7 }
   ];
   if (slug === 'pubblicita') return [...menu,
     { href: 'https://www.myfaba.it/faba-starter-set-canta-con-zoey/', label: 'Apri FABA+ Canta con Zoey', x: 1.68, y: 32.2, w: 23.64, h: 36.0 },
@@ -491,13 +492,7 @@ function renderPageOverlays(slug) {
     trailer.className = 'soundtrack-trailer-label';
     trailer.setAttribute('aria-hidden', 'true');
     trailer.textContent = 'TRAILER ↗';
-    const card = document.createElement('a');
-    card.className = 'soundtrack-replacement-card';
-    card.href = 'https://www.youtube.com/watch?v=31Px33o0dFA';
-    card.target = '_blank';
-    card.rel = 'noreferrer';
-    card.innerHTML = `<span class="soundtrack-horizontal-art"><img src="assets/la-moglie-del-custode-horizontal.webp" alt="${language === 'it' ? 'Locandina orizzontale ufficiale di La moglie del custode' : 'Official horizontal poster for The Caretaker’s Wife'}"></span><span class="soundtrack-horizontal-copy"><strong>La moglie del custode</strong><em>${language === 'it' ? 'MUSICHE DI EMILIANO PALMIERI' : 'MUSIC BY EMILIANO PALMIERI'}</em></span><i class="soundtrack-poster-caption">${language === 'it' ? 'GUARDA IL VIDEO ↗' : 'WATCH THE VIDEO ↗'}</i>`;
-    pageOverlays.append(trailer, card);
+    pageOverlays.append(trailer);
   }
   if (pages[slug]?.image) {
     const mobileCopy = {
@@ -594,6 +589,7 @@ function renderSoundtracksPanel() {
   soundtracksPanel.querySelector('.archive-panel-heading > p:not(.eyebrow)').textContent = language === 'it' ? 'Approfondimenti e materiali video collegati ai progetti in pagina.' : 'Further information and video material linked to the projects on this page.';
   renderLinkCards(soundtracksLinks, [
     { kicker: { it: 'GERONIMO STILTON', en: 'GERONIMO STILTON' }, title: { it: 'Natale stratopico', en: 'Natale stratopico' }, text: { it: 'Colonna sonora originale di Emiliano Palmieri.', en: 'Original soundtrack by Emiliano Palmieri.' }, href: 'https://www.youtube.com/watch?v=vSF28JvekCI' },
+    { kicker: { it: 'CORTOMETRAGGIO', en: 'SHORT FILM' }, title: { it: 'Incontriamoci', en: 'Incontriamoci' }, text: { it: 'Musica originale di Emiliano Palmieri.', en: 'Original score by Emiliano Palmieri.' } },
     { kicker: { it: 'CORTOMETRAGGIO', en: 'SHORT FILM' }, title: { it: 'La moglie del custode', en: 'The Caretaker’s Wife' }, text: { it: 'Musica originale di Emiliano Palmieri. Premio Machiavelli Music Publishing per la miglior colonna sonora a Torino; selezionato al Premio Napoli CineCì’ 2016.', en: 'Original music by Emiliano Palmieri. Machiavelli Music Publishing award for best original score in Turin; selected for Premio Napoli CineCì’ 2016.' }, href: 'https://www.youtube.com/watch?v=31Px33o0dFA' },
     { kicker: { it: 'WINX · INGLESE', en: 'WINX · ENGLISH' }, title: { it: 'Going Home', en: 'Going Home' }, text: { it: 'Clip ufficiale di Winx Club: The Magic is Back.', en: 'Official clip from Winx Club: The Magic is Back.' }, href: 'https://www.youtube.com/watch?v=NIP3KL40ZW8' },
     { kicker: { it: 'WINX · INGLESE', en: 'WINX · ENGLISH' }, title: { it: 'Winx of Courage', en: 'Winx of Courage' }, text: { it: 'Clip ufficiale di Winx Club: The Magic is Back.', en: 'Official clip from Winx Club: The Magic is Back.' }, href: 'https://www.youtube.com/watch?v=936lqv902O8' },
